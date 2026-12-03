@@ -17,6 +17,7 @@ import (
 	"log/slog"
 
 	"sync"
+	"time"
 
 	"github.com/eclipse-keypont/crypto11/v2"
 	"github.com/eclipse-keypont/gose"
@@ -222,7 +223,7 @@ func NewP11(
 				}
 				p.oldHmacCkaLabel = oldHmacKeyLabel
 
-				if p.oldHmacCkaID, err = FindCkaAttrByIDOrLabel(p.oldCtx, p.oldAlgorithmFamily, crypto11.CkaId, nil, []byte(p.oldHmacCkaLabel)); err != nil {
+				if p.oldHmacCkaID, err = FindCkaAttrByIDOrLabel(p.oldCtx, p.oldAlgorithmFamily, pkcs11.CKA_ID, nil, []byte(p.oldHmacCkaLabel)); err != nil {
 					slog.Error("NewP11: failed to find HMAC CKA_ID by label", "error", err)
 					return nil, err
 				}
@@ -234,7 +235,7 @@ func NewP11(
 				}
 
 				var labelBuf []byte
-				if labelBuf, err = FindCkaAttrByIDOrLabel(p.oldCtx, p.oldAlgorithmFamily, crypto11.CkaLabel, p.oldHmacCkaID, nil); err != nil {
+				if labelBuf, err = FindCkaAttrByIDOrLabel(p.oldCtx, p.oldAlgorithmFamily, pkcs11.CKA_LABEL, p.oldHmacCkaID, nil); err != nil {
 					slog.Error("NewP11: failed to find old HMAC CKA_LABEL by ID", "error", err)
 					return nil, err
 				}
@@ -259,7 +260,7 @@ func NewP11(
 			}
 			p.oldKekCkaLabel = oldKekCkaLabel
 
-			if p.oldKekCkaID, err = FindCkaAttrByIDOrLabel(p.oldCtx, p.oldAlgorithmFamily, crypto11.CkaId, nil, []byte(p.oldKekCkaLabel)); err != nil {
+			if p.oldKekCkaID, err = FindCkaAttrByIDOrLabel(p.oldCtx, p.oldAlgorithmFamily, pkcs11.CKA_ID, nil, []byte(p.oldKekCkaLabel)); err != nil {
 				slog.Error("NewP11: failed to find OLD KEK CKA_ID by label", "error", err)
 				return nil, err
 			}
@@ -274,7 +275,7 @@ func NewP11(
 			}
 
 			var labelBuf []byte
-			if labelBuf, err = FindCkaAttrByIDOrLabel(p.oldCtx, p.oldAlgorithmFamily, crypto11.CkaLabel, p.oldKekCkaID, nil); err != nil {
+			if labelBuf, err = FindCkaAttrByIDOrLabel(p.oldCtx, p.oldAlgorithmFamily, pkcs11.CKA_LABEL, p.oldKekCkaID, nil); err != nil {
 				slog.Error("NewP11: failed to find OLD KEK CKA_LABEL by CKA_ID", "error", err)
 				return nil, err
 			}
@@ -470,7 +471,7 @@ func (p *P11) makeAeadKey(ctx *crypto11.Context, rng io.Reader, kek *crypto11.Se
 // An explicit ctx.GetAttribute call is required because the key size is not
 // exposed through the crypto11.SecretKey interface.
 func aesGcmAlgFromKey(ctx *crypto11.Context, key *crypto11.SecretKey) (jose.Alg, error) {
-	attr, err := ctx.GetAttribute(key, crypto11.CkaValueLen)
+	attr, err := ctx.GetAttribute(key, pkcs11.CKA_VALUE_LEN)
 	if err != nil {
 		return "", fmt.Errorf("cannot read CKA_VALUE_LEN: %w", err)
 	}
@@ -1034,14 +1035,61 @@ func (p *P11) Status(ctx context.Context, _ *k8skmsv2.StatusRequest) (statusResp
 		return
 	}
 
+	// Confirm the token is actually usable, not only that configuration is present:
+	// read a few random bytes from the active context. Without this, Status reports "ok"
+	// while the HSM is down, the login has been lost, or the session pool is exhausted, so
+	// kube-apiserver never marks the provider unhealthy. The probe runs under a short
+	// deadline and off the request goroutine, so Status reflects a wedged token instead of
+	// blocking on it.
+	healthz := "ok"
+	if perr := p.probeToken(ctx); perr != nil {
+		slog.Error("p11 Status: token liveness probe failed", "error", perr)
+		healthz = "token unavailable"
+	}
+
 	statusResponse = &k8skmsv2.StatusResponse{
 		Version: "v2",
-		Healthz: "ok",
+		Healthz: healthz,
 		KeyId:   p.GetKekKeyIDString(),
 	}
 
 	slog.Log(ctx, logging.LevelTrace, "StatusResponse", "Version", statusResponse.Version, "Healthz", statusResponse.Healthz, "KeyId", statusResponse.KeyId)
 	return statusResponse, nil
+}
+
+// statusProbeTimeout bounds the Status liveness probe so Status cannot hang on a wedged
+// token or an exhausted session pool (the plugin runs crypto11 with no PoolWaitTimeout).
+const statusProbeTimeout = 3 * time.Second
+
+// probeToken reads one random byte from the active token, returning an error if the token
+// cannot serve it within statusProbeTimeout. The read runs in its own goroutine with a
+// buffered result channel, so a read that never returns (a wedged pool) leaves this
+// goroutine free to time out rather than blocking Status.
+func (p *P11) probeToken(ctx context.Context) error {
+	if p.ctx == nil {
+		return errors.New("no active PKCS#11 context")
+	}
+	ctx, cancel := context.WithTimeout(ctx, statusProbeTimeout)
+	defer cancel()
+
+	done := make(chan error, 1)
+	go func() {
+		rng, err := p.ctx.NewRandomReader()
+		if err != nil {
+			done <- err
+			return
+		}
+		var b [1]byte
+		_, err = io.ReadFull(rng, b[:])
+		done <- err
+	}()
+
+	select {
+	case err := <-done:
+		return err
+	case <-ctx.Done():
+		return ctx.Err()
+	}
 }
 
 // FindCkaAttrByIDOrLabel find a CKA attribute like CKA_ID or CKA_LABEL by id or by label.
@@ -1051,11 +1099,11 @@ func FindCkaAttrByIDOrLabel(ctx *crypto11.Context, algorithm jose.Alg, ckaAttr c
 	if ( // find ID by label
 	(len(id) == 0) &&
 		(label != nil || len(label) > 0) &&
-		(ckaAttr == crypto11.CkaId)) ||
+		(ckaAttr == pkcs11.CKA_ID)) ||
 		( // find label by ID
 		(id != nil || len(id) > 0) &&
 			(len(label) == 0) &&
-			(ckaAttr == crypto11.CkaLabel)) {
+			(ckaAttr == pkcs11.CKA_LABEL)) {
 
 		var err error
 		switch algorithm {
@@ -1130,7 +1178,7 @@ func GetKeyIDAndLabel(p *P11, keyID string, keyLabel string) (resultKeyID []byte
 		resultKeyLabel = keyLabel
 
 		keyLabelBytes := []byte(keyLabel)
-		resultKeyID, err = FindCkaAttrByIDOrLabel(p.ctx, p.algorithmFamily, crypto11.CkaId, nil, keyLabelBytes)
+		resultKeyID, err = FindCkaAttrByIDOrLabel(p.ctx, p.algorithmFamily, pkcs11.CKA_ID, nil, keyLabelBytes)
 		if err != nil {
 			slog.Error("no key found in HSM with the given CKA_LABEL — verify the label matches a key present on the configured PKCS#11 token",
 				"label", resultKeyLabel, "error", err)
@@ -1169,7 +1217,7 @@ func GetKeyIDAndLabel(p *P11, keyID string, keyLabel string) (resultKeyID []byte
 			return nil, "", fmt.Errorf("NewP11: cannot decode string CKA_ID into hex expected format '%s': %w", keyID, err)
 		}
 
-		if resultKeyLabelBytes, err = FindCkaAttrByIDOrLabel(p.ctx, p.algorithmFamily, crypto11.CkaLabel, resultKeyID, nil); err != nil {
+		if resultKeyLabelBytes, err = FindCkaAttrByIDOrLabel(p.ctx, p.algorithmFamily, pkcs11.CKA_LABEL, resultKeyID, nil); err != nil {
 			slog.Error("NewP11: failed to find key CKA_LABEL by CKA_ID", "keyId", fmt.Sprintf("%x", resultKeyID), "error", err)
 			return nil, "", err
 		}
