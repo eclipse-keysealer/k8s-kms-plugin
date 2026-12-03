@@ -34,10 +34,13 @@ import (
 	"context"
 	"errors"
 	"fmt"
+	"io"
 	"log/slog"
 	"os"
 	"path/filepath"
+	"sort"
 	"strings"
+	"syscall"
 
 	"github.com/knadh/koanf/parsers/json"
 	"github.com/knadh/koanf/parsers/toml/v2"
@@ -160,6 +163,16 @@ func resolveCmdConfigE(cmd *cobra.Command, target any) (*cmdConfig, error) {
 		slog.Log(ctx, logging.LevelTrace, "no config file section for command", "section_path", section)
 	}
 
+	// Reject a config value whose YAML scalar was coerced away from a string for a flag that
+	// is a string. `p11-pin: 0123` is parsed as the integer 83 (octal) and would otherwise be
+	// sent to C_Login as "83"; the same coercion hits a numeric-looking CKA_ID. A wrong PIN on
+	// every start consumes the token's login-retry counter, so fail loudly and tell the user to
+	// quote the value rather than silently using one they did not write. Only the config file
+	// (this layer) can introduce a non-string type; env and flag values are always strings.
+	if err := rejectCoercedStringFlags(k, flags); err != nil {
+		return nil, err
+	}
+
 	// Layer 2 — environment variables. Only the variables that name a flag this command declares
 	// are read: mapping back from an environment variable to a flag name is ambiguous in general
 	// (an underscore may stand for a dash or for itself), and restricting the mapping to known
@@ -207,6 +220,28 @@ func resolveCmdConfigE(cmd *cobra.Command, target any) (*cmdConfig, error) {
 	syncFlagsFromConfig(cmd, flags, cfg)
 
 	return cfg, nil
+}
+
+// rejectCoercedStringFlags fails if the config file provided, for a string-typed flag, a value
+// that YAML parsed as something other than a string (a number, a boolean). Such a value would be
+// stringified into a form the user did not write (e.g. an octal 0123 -> "83", 1e3 -> "1000").
+// Custom-typed flags such as --algorithm-family validate themselves elsewhere and are skipped.
+func rejectCoercedStringFlags(k *koanf.Koanf, flags *pflag.FlagSet) error {
+	var coerced []string
+	flags.VisitAll(func(f *pflag.Flag) {
+		if f.Value.Type() != "string" || !k.Exists(f.Name) {
+			return
+		}
+		if _, ok := k.Get(f.Name).(string); !ok {
+			coerced = append(coerced, f.Name)
+		}
+	})
+	if len(coerced) == 0 {
+		return nil
+	}
+	sort.Strings(coerced)
+	return fmt.Errorf("configuration value(s) %v must be quoted: an unquoted YAML number or boolean is "+
+		"coerced to a different string (for example p11-pin: 0123 is read as \"83\"); quote the value", coerced)
 }
 
 // syncFlagsFromConfig writes back into the cobra flag set the values that reached the command
@@ -258,14 +293,33 @@ func loadConfigFileE(cmd *cobra.Command) error {
 		return nil
 	}
 
+	// Open first, then stat the open fd and read from it, so the trust check and the read see
+	// the same file even if something swaps the path underneath us.
 	// #nosec G304 -- the path comes from the operator, through --config, an env var or their home directory
-	raw, err := os.ReadFile(path) //nolint:gosec
+	f, err := os.Open(path) //nolint:gosec
 	if err != nil {
 		if !explicit && errors.Is(err, os.ErrNotExist) {
 			// Raced against a deletion between the search and the read.
 			slog.Log(ctx, logging.LevelTrace, "config file disappeared before it could be read", "config_file", path)
 			return nil
 		}
+		return fmt.Errorf("error reading config file %s: %w", path, err)
+	}
+	defer func() { _ = f.Close() }()
+
+	info, err := f.Stat()
+	if err != nil {
+		return fmt.Errorf("error reading config file %s: %w", path, err)
+	}
+	// The config file may hold the PIN and names the PKCS#11 module that is loaded into the
+	// process, so a user who can write it can run code as the plugin. Refuse one that is
+	// writable by group or others, or owned by someone other than root or the plugin's user.
+	if terr := configFileIsTrusted(info); terr != nil {
+		return fmt.Errorf("refusing to read config file %s: %w", path, terr)
+	}
+
+	raw, err := io.ReadAll(f)
+	if err != nil {
 		return fmt.Errorf("error reading config file %s: %w", path, err)
 	}
 
@@ -277,6 +331,28 @@ func loadConfigFileE(cmd *cobra.Command) error {
 	configK = k
 	configFileUsed = path
 	slog.Log(ctx, logging.LevelTrace, "config file loaded", "config_file", path)
+	return nil
+}
+
+// configFileIsTrusted reports whether a config file is safe to read: not writable by group or
+// others, and owned by root or the plugin's effective user. A group/other-writable or
+// foreign-owned file lets someone who is not the plugin's operator change the PIN or redirect
+// --p11-lib, which is code execution as the plugin.
+func configFileIsTrusted(info os.FileInfo) error {
+	if info.IsDir() {
+		return errors.New("it is a directory, not a regular file")
+	}
+	if perm := info.Mode().Perm(); perm&0o022 != 0 {
+		return fmt.Errorf("it is writable by group or others (mode %s); only its owner may write it", perm)
+	}
+	st, ok := info.Sys().(*syscall.Stat_t)
+	if !ok {
+		return nil // non-Unix: the mode check above is the best available
+	}
+	euid := os.Geteuid()
+	if st.Uid != 0 && int(st.Uid) != euid {
+		return fmt.Errorf("it is owned by uid %d, which is neither root nor the plugin's user (uid %d)", st.Uid, euid)
+	}
 	return nil
 }
 
