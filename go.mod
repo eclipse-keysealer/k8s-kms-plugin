@@ -4,8 +4,8 @@ go 1.27.3
 
 require (
 	github.com/creack/pty v1.1.24
-	github.com/eclipse-keypont/crypto11/v2 v2.0.0-rc8
-	github.com/eclipse-keypont/gose v1.0.0-rc10
+	github.com/eclipse-keypont/crypto11/v2 v2.0.0-rc10
+	github.com/eclipse-keypont/gose v1.0.0-rc11
 	github.com/eclipse-keypont/pkcs11-go v1.4.0
 	github.com/google/uuid v1.6.0
 	github.com/hashicorp/go-version v1.9.0
