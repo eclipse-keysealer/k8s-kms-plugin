@@ -114,6 +114,19 @@ others were verified to be false positives and left alone.
 
 ### Changed
 
+- **Eclipse KeyPont dependencies bumped to the newest tag in each project: `crypto11/v2` to
+  `v2.0.0-rc10`, `gose` to `v1.0.0-rc11` and `pkcs11-go` to `v1.4.0`.** `crypto11` `rc10`
+  deprecates its `Cka*` attribute aliases in favour of pkcs11-go's `CKA_*` constants, so
+  staticcheck reported `SA1019` at all 19 places the plugin, its tests and
+  `tools/create-dev-token` used them; they now name `cryptoki.CKA_*` directly. Each alias is
+  defined as `AttributeType(pkcs11.CKA_*)` and `AttributeType` is `uint`, so this changes a name
+  and nothing else.
+  The three versions are co-selected, not overridden: `gose v1.0.0-rc11` is the release that
+  declares `crypto11 v2.0.0-rc10`, which is what makes the newest `crypto11` reachable at all.
+  Note that these tags cannot be reached with `go get -u`: a prerelease is ordered by its
+  alphanumeric identifier, so `rc10` and `rc11` sort **below** `rc9` and `rc8`, and `go get -u`
+  will happily settle on an older build. KeyPont needs dot-separated prerelease identifiers
+  (`v2.0.0-rc.10`) for `-u` to see them.
 - **Go bumped from 1.27.2 to 1.27.3** (`go` directive in `go.mod`, `.go-version`, the
   `GOLANG_VERSION` build arg in the `Containerfile`, and the version references in
   `docs/installation.md`). go1.27.3 is a patch release that fixes the `crypto/x509`
