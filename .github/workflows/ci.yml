@@ -41,7 +41,7 @@ jobs:
 
       - name: Set up Go
         # actions/setup-go v6.4.0
-        uses: actions/setup-go@b7ad1dad31e06c5925ef5d2fc7ad053ef454303e
+        uses: actions/setup-go@d8cbb8045d7f43706b9177cceb36c1f91a6644d5
         with:
           go-version-file: go.mod
           cache: true
@@ -68,7 +68,7 @@ jobs:
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
 
       - name: Set up Go
-        uses: actions/setup-go@b7ad1dad31e06c5925ef5d2fc7ad053ef454303e # v7.0.0
+        uses: actions/setup-go@d8cbb8045d7f43706b9177cceb36c1f91a6644d5 # v7.1.0
         with:
           go-version-file: go.mod
           cache: true
@@ -81,7 +81,9 @@ jobs:
 
       - name: Install grpcurl
         # The e2e suite drives the plugin's KMS v2 gRPC API with grpcurl.
-        run: go install github.com/fullstorydev/grpcurl/cmd/grpcurl@latest
+        # Pinned to a released version (not @latest) for reproducible builds
+        # (OpenSSF Scorecard Pinned-Dependencies).
+        run: go install github.com/fullstorydev/grpcurl/cmd/grpcurl@v1.9.4
 
       - name: Build plugin binary
         # The e2e suite execs dist/k8s-kms-plugin.
@@ -123,7 +125,7 @@ jobs:
 
       - name: Set up Go
         # actions/setup-go v6.4.0
-        uses: actions/setup-go@b7ad1dad31e06c5925ef5d2fc7ad053ef454303e
+        uses: actions/setup-go@d8cbb8045d7f43706b9177cceb36c1f91a6644d5
         with:
           go-version-file: go.mod
           cache: true
@@ -137,8 +139,10 @@ jobs:
         uses: ./.github/actions/setup-softhsmv3-pqc
 
       # The e2e suite drives the plugin over the KMS v2 gRPC API with grpcurl.
+      # Pinned to a released version (not @latest) for reproducible builds
+      # (OpenSSF Scorecard Pinned-Dependencies).
       - name: Install grpcurl
-        run: go install github.com/fullstorydev/grpcurl/cmd/grpcurl@latest
+        run: go install github.com/fullstorydev/grpcurl/cmd/grpcurl@v1.9.4
 
       - name: Run integration tests
         # TestMain bootstraps an ephemeral token via the PKCS#11 API when
