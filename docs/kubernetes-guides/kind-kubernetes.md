@@ -3,7 +3,7 @@ title: "KinD"
 weight: 10
 ---
 
-This guide explains how to run a [`KinD`](https://kind.sigs.k8s.io/) (Kubernetes **in D**ocker or Podman) cluster against a
+This guide explains how to run a [`KinD`](https://kind.sigs.k8s.io/) (**K**ubernetes **in D**ocker or Podman) cluster against a
 local `k8s-kms-plugin serve` instance listening on a unix socket, with **Podman** as the container provider
 (the Docker variant is given as well — only the cluster creation step differs).
 
@@ -35,30 +35,7 @@ including the plugin's unix socket — is already visible to it.
 nested container (a static pod managed by `kubelet`). The host filesystem is therefore **two hops** away from the
 process that needs to reach the KMS socket:
 
-```
-┌─ Host machine ────────────────────────────────────────────────────────────────┐
-│                                                                               │
-│   k8s-kms-plugin serve                                                        │
-│   socket: /tmp/kms-dev/run/k8s-kms-plugin-dev.sock                            │
-│                                                                               │
-│   (1) KinD extraMounts:  /tmp/kms-dev/run  ->  /kms-socket                    │
-│                                                                               │
-│   ┌─ KinD node (container) ───────────────────────────────────────────────┐   │
-│   │                                                                       │   │
-│   │   /kms-socket/k8s-kms-plugin-dev.sock                                 │   │
-│   │                                                                       │   │
-│   │   (2) kubeadm apiServer.extraVolumes:  /kms-socket  ->  /kms-socket   │   │
-│   │                                                                       │   │
-│   │   ┌─ kube-apiserver (static pod) ────────────────────────────┐        │   │
-│   │   │                                                          │        │   │
-│   │   │   endpoint: unix:///kms-socket/k8s-kms-plugin-dev.sock   │        │   │
-│   │   │                                                          │        │   │
-│   │   └──────────────────────────────────────────────────────────┘        │   │
-│   │                                                                       │   │
-│   └───────────────────────────────────────────────────────────────────────┘   │
-│                                                                               │
-└───────────────────────────────────────────────────────────────────────────────┘
-```
+![k3s: one socket path, both processes on the host. KinD: two container hops, so the socket directory is mounted twice](../images/k8s-kms-plugin-kind-kms-socket-hops.svg)
 
 Each nesting level re-exposes the socket one hop deeper: **(1)** `extraMounts` carries the host directory into the
 node container, **(2)** `apiServer.extraVolumes` carries it from the node into the static pod.
