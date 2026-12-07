@@ -14,8 +14,13 @@ development and integration testing of `k8s-kms-plugin` as it supports all four 
 |---------------------|----------------------|----------------|
 | AES-GCM             | `aes-gcm`            | ✅ Supported   |
 | AES-CBC + HMAC      | `aes-cbc`            | ✅ Supported   |
-| RSA-OAEP            | `rsa-oaep`           | ✅ Supported   |
+| RSA-OAEP            | `rsa-oaep`           | ⚠️ Supported, deprecated for new keys |
 | ML-KEM (FIPS 203)   | `ml-kem`             | ✅ Supported   |
+
+> [!WARNING]
+> **`rsa-oaep` is deprecated for new keys** — it is not post-quantum safe. This provider supports
+> every family, so there is no reason to provision an RSA KEK here for new work: use `ml-kem` or
+> `aes-gcm`. See the [migration procedure](../cryptographic-schemes.md#rsa-oaep).
 
 - [Install `SoftHSMv3`](#install-softhsmv3)
 - [Bootstrap a development token with `create-dev-token`](#bootstrap-a-development-token-with-create-dev-token)

@@ -27,7 +27,16 @@ Outside of the scope of this documentation.
 ## Create Keys in the `Software TPM Emulator`
 
 You must know that AES GCM is not supported by the TPM v2 specifications.
-With `Software TPM Emulator`, we recommend to run the `k8s-kms-plugin` with the CBC-then-HMAC algorithm or an RSA-OAEP key.
+With `Software TPM Emulator`, we recommend to run the `k8s-kms-plugin` with the CBC-then-HMAC
+algorithm. RSA-OAEP also works, but it is deprecated for new keys — see the warning below.
+
+> [!WARNING]
+> **`rsa-oaep` is deprecated for new keys.** The RSA-OAEP track below is kept because, at the time
+> of writing, the emulator had only been tested that way — a statement about what was exercised, not
+> a recommendation, and it contradicts nothing in the code: it still works and nothing has been
+> removed. Prefer the AES-CBC + HMAC track in this same guide for a new deployment; the emulator has
+> no ML-KEM, so `ml-kem` is not an option here. See the
+> [migration procedure](../cryptographic-schemes.md#rsa-oaep) if you already hold RSA-OAEP data.
 
 ### AES CBC HMAC
 

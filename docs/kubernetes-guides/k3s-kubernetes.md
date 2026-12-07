@@ -68,6 +68,12 @@ k8s-kms-plugin \
 > [!NOTE]
 > This example uses [`Software TPM Emulator`](https://github.com/stefanberger/swtpm).
 
+> [!WARNING]
+> **`rsa-oaep` is deprecated for new keys.** It is kept in this example because a TPM 2.0 has no ML-KEM, so
+> `rsa-oaep` and `aes-cbc` are the two families it can serve. Prefer `aes-cbc` — see
+> [`Software TPM Emulator`](../hsm-guides/software-tpm-emulator.md) — and see the
+> [migration procedure](../cryptographic-schemes.md#rsa-oaep) if you already hold RSA-OAEP data.
+
 Then review the content of file [`encryption-conf-kmsv2-unix-socket.yaml`](https://github.com/eclipse-keysealer/k8s-kms-plugin/blob/master/deployments/k8s/encryption-conf-kmsv2-unix-socket.yaml).
 Make sure `resources.providers.kms.endpoint` points to the same unix socket file of the running `k8s-kms-plugin`.
 

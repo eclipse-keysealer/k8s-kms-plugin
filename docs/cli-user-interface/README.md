@@ -12,6 +12,14 @@ how the PKCS #11 key selectors are resolved.
 * [`k8s-kms-plugin serve rotation`](./markdown/k8s-kms-plugin_serve_rotation.md) — the same, plus
   decryption under a previous KEK while a rotation is in progress
 
+> [!WARNING]
+> **`--algorithm-family=rsa-oaep` is deprecated for new keys.** RSA-OAEP is not post-quantum safe,
+> so every object wrapped under it becomes recoverable once a cryptographically relevant quantum
+> computer exists. Use `ml-kem` (post-quantum, FIPS 203) or `aes-gcm` (symmetric, no RSA involved)
+> instead, and keep `rsa-oaep` only as `--old-algorithm-family` while migrating. Nothing is removed:
+> the family still works and still decrypts what it wrote — it warns at startup rather than refusing
+> to serve. See [Cryptographic Schemes](../cryptographic-schemes.md#rsa-oaep).
+
 | Page | What it covers |
 |------|----------------|
 | [Generated command reference](./markdown/README.md) | One page per command, generated from the Cobra definitions by `make doc` |

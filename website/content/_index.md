@@ -66,7 +66,7 @@ flowchart TB
   >}}
   {{< hextra/feature-card
     title="Post-quantum ready"
-    subtitle="ML-KEM-512, 768 and 1024 (FIPS 203) alongside AES-GCM, AES-CBC+HMAC and RSA-OAEP. The parameter set is derived from the key on the device, not configured by hand."
+    subtitle="ML-KEM-512, 768 and 1024 (FIPS 203) alongside AES-GCM, AES-CBC+HMAC and RSA-OAEP (deprecated for new keys). The parameter set is derived from the key on the device, not configured by hand."
     link="docs/cryptographic-schemes/"
   >}}
   {{< hextra/feature-card

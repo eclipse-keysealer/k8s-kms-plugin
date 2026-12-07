@@ -282,6 +282,12 @@ sentinel `jose.Alg` constants in `p11.go` deliberately use the same string value
 `serve.go` casts directly with no mapping table. Key size / parameter set is **not** a flag — it is derived at
 runtime from the HSM key (e.g. AES-GCM reads `CKA_VALUE_LEN`).
 
+**`rsa-oaep` is deprecated for new keys**, and `cmd/deprecation.go` is why: selecting it logs a `WARN` at
+startup pointing at `ml-kem` and `aes-gcm`. It is a notice, not a removal — the family still works, still
+decrypts what it wrote, and `--old-algorithm-family=rsa-oaep` stays a normal part of a rotation away from it.
+Do not put `rsa-oaep` in a new example, and do not "clean up" the notice: an operator who is told to stop
+using a family with no replacement named will keep using it.
+
 **ML-KEM is the structural exception.** The other three families produce a JWE. ML-KEM is a KEM, so it emits two
 artifacts and puts them in the two fields KMS v2 already provides: the KEM ciphertext goes into
 `EncryptResponse.Annotations` (key `kem-ciphertext.k8s-kms-plugin.keysealer.eclipse.org`) and the AEAD-wrapped

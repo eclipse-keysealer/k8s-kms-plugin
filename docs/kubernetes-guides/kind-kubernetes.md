@@ -215,8 +215,8 @@ k8s-kms-plugin \
     --p11-lib   "$PKCS11_MODULE" \
     --p11-label k8s-kms-plugin-dev \
     --p11-pin   1234 \
-    --p11-key-label dev-rsa-2048-oaep \
-    --algorithm-family rsa-oaep &
+    --p11-key-label dev-ml-kem-768 \
+    --algorithm-family ml-kem &
 ```
 
 Start the plugin **before** creating the cluster. `kube-apiserver` does retry its KMS connection on a background
@@ -224,10 +224,11 @@ loop, but a missing plugin produces noisy startup errors and a temporarily unhea
 
 > [!NOTE]
 > **On the algorithm family:** everything in this guide is algorithm-agnostic — nothing below depends on which
-> family the plugin serves, and all four families work against a **stock** `kube-apiserver`. `rsa-oaep` is used
-> here simply as a bootstrap, so that an early failure can be attributed to the `KinD` wiring rather than to the
-> KEK. Once the cluster is up and encrypting, restart the plugin with `--algorithm-family aes-gcm`, `aes-cbc` or
-> `ml-kem` (see [`SoftHSMv3`](../hsm-guides/softhsm-v3.md#start-k8s-kms-plugin-serve)) to exercise the other families.
+> family the plugin serves, and all four families work against a **stock** `kube-apiserver`. `ml-kem` is used
+> here because it is the family new deployments should pick; it also fails loudly if the token was bootstrapped
+> without ML-KEM, which is a better early signal than a family that silently works everywhere. To exercise a
+> different family, restart the plugin with `--algorithm-family aes-gcm`, `aes-cbc` or `rsa-oaep` (deprecated —
+> see [`SoftHSMv3`](../hsm-guides/softhsm-v3.md#start-k8s-kms-plugin-serve)).
 
 ## Create the cluster
 
@@ -329,7 +330,7 @@ Watch the `k8s-kms-plugin` logs while running the commands below. The apiserver 
 
 ```
 TRAC[0031] UnaryInterceptor kms v2 StatusRequest         line="providers/p11.go:969"
-DEBU[0031] StatusResponse                                Healthz=ok KeyId=dev-rsa-2048-oaep Version=v2 line="providers/p11.go:1027"
+DEBU[0031] StatusResponse                                Healthz=ok KeyId=dev-ml-kem-768 Version=v2 line="providers/p11.go:1027"
 TRAC[0031] UnaryInterceptor kms v2 EncryptRequest        line="providers/p11.go:973"
 ```
 

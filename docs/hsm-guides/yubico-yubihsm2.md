@@ -7,6 +7,13 @@ This guide will help you to set up a YubiHSM 2 and make it work with `k8s-kms-pl
 
 ![](https://www.yubico.com/wp-content/uploads/2021/02/img-prods-home-5-hsm@2x.png)
 
+> [!WARNING]
+> **`rsa-oaep` is deprecated for new keys.** The commands below use it because, at the time of
+> writing, this device had only been tested with RSA at 4096 bits — that is a statement about what
+> was exercised, not a recommendation. They still work and nothing has been removed. For a new
+> deployment, prefer `ml-kem` or `aes-gcm` if the token offers either, and see the
+> [migration procedure](../cryptographic-schemes.md#rsa-oaep) for moving off RSA-OAEP.
+
 - [Before You Start: Read yubico YubiHSM 2 official documentation](#before-you-start-read-yubico-yubihsm-2-official-documentation)
 - [Testbed Environment](#testbed-environment)
 - [YubiHSM 2 Deployment Scenarios](#yubihsm-2-deployment-scenarios)
