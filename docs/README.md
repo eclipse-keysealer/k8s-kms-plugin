@@ -95,8 +95,14 @@ flags — they are read from the key on the token at runtime.
 |--------|-------------------------|--------|
 | `aes-gcm` | AES-GCM, 128/192/256-bit | JWE |
 | `aes-cbc` | AES-CBC with HMAC-SHA256 authentication | JWE |
-| `rsa-oaep` | RSA-OAEP (SHA-256), 2048/3072/4096-bit | JWE |
+| `rsa-oaep` ⚠️ **deprecated** | RSA-OAEP (SHA-256), 2048/3072/4096-bit | JWE |
 | `ml-kem` | ML-KEM-512/768/1024 (FIPS 203) + AES-256-GCM | binary envelope **+ a `kem-ciphertext` annotation** |
+
+> [!WARNING]
+> **`rsa-oaep` is deprecated for new keys** — it is not post-quantum safe. Prefer `ml-kem` or
+> `aes-gcm`, and keep `rsa-oaep` only as the old KEK while rotating away from it. Nothing is
+> removed: it still works and still decrypts what it wrote. See
+> [Cryptographic Schemes § `rsa-oaep`](./cryptographic-schemes.md#rsa-oaep).
 
 ML-KEM is the structural exception: a KEM produces two artefacts where JWE has one slot, and the KEM
 ciphertext alone exceeds the KMS v2 1 kB ciphertext limit at 768 and 1024. So the plugin splits them
