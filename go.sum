@@ -10,8 +10,8 @@ github.com/eclipse-keypont/crypto11/v2 v2.0.0 h1:17aueregHE1ZdL1N1NrPts25zgynNMK
 github.com/eclipse-keypont/crypto11/v2 v2.0.0/go.mod h1:sl1G3Oo+56Yriq9TkRjiXxsrzyG2YLUU9Yyt7QVbjDg=
 github.com/eclipse-keypont/gose v1.0.0-rc11 h1:K5lpiWBwPK9S87ZJuM9Xv6UG+ravuc4PBFCy4DAsK3A=
 github.com/eclipse-keypont/gose v1.0.0-rc11/go.mod h1:iTqKnrBVCtXQsLCSQkIY8rcMFGPCUhSYuhieM+3wkeE=
-github.com/eclipse-keypont/pkcs11-go v1.4.0 h1:N0BXoe6eppIXcCvRM3C0cAFltU9Hctz4sle1PMxdHh0=
-github.com/eclipse-keypont/pkcs11-go v1.4.0/go.mod h1:xbuDgfoyeiIHrwG4QC35D7PteURkLF1buzJ/+lYYagw=
+github.com/eclipse-keypont/pkcs11-go v1.6.2 h1:hcKZoxBOt81R+bObcp5cC/VJFmkJI8DAFwpyGw6gthc=
+github.com/eclipse-keypont/pkcs11-go v1.6.2/go.mod h1:Uc0UMnnUVnZlO0tdk2vk7z0paM18Q/CTR4DyrLMJg/k=
 github.com/go-viper/mapstructure/v2 v2.5.0 h1:vM5IJoUAy3d7zRSVtIwQgBj7BiWtMPfmPEgAXnvj1Ro=
 github.com/go-viper/mapstructure/v2 v2.5.0/go.mod h1:oJDH3BJKyqBA2TXFhDsKDGDTlndYOZ6rGS0BRZIxGhM=
 github.com/golang/protobuf v1.5.4 h1:i7eJL8qZTpSEXOPTxNKhASYpMn+8e5Q6AdndVa1dWek=
