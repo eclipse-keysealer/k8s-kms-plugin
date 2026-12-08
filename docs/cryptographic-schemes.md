@@ -92,7 +92,7 @@ The plugin sets one annotation on **every** `EncryptResponse`, regardless of fam
 |---------------------------|---------------------------------------------|------------------------|-----------------------------|----------------------------|
 | [`aes-gcm`](#aes-gcm)   | 1 × AES (128/192/256-bit)                   | JWE Compact            | none — *direct*             | AES-GCM                    |
 | [`aes-cbc`](#aes-cbc)   | 1 × AES-256 **+** 1 × generic secret (HMAC) | JWE Compact            | none — *direct*             | AES-256-CBC + HMAC-SHA-256 |
-| [`rsa-oaep`](#rsa-oaep) | 1 × RSA key pair                            | JWE Compact            | RSAES-OAEP (SHA-256)        | AES-256-GCM                |
+| [`rsa-oaep`](#rsa-oaep) (deprecated) | 1 × RSA key pair                  | JWE Compact            | RSAES-OAEP (SHA-256)        | AES-256-GCM                |
 | [`ml-kem`](#ml-kem)     | 1 × ML-KEM key pair                         | Binary envelope (60 B) | ML-KEM encapsulation + KMAC | AES-GCM (128/256-bit)      |
 
 Key size and ML-KEM parameter set are **derived at runtime from the key found on the HSM** — there is
@@ -231,6 +231,20 @@ input be rebuilt identically at decryption time.
 </details>
 
 ## `rsa-oaep`
+
+> [!WARNING]
+> **Deprecated for new keys.** RSA-OAEP is not post-quantum safe: key encapsulation under RSA is
+> broken by Shor's algorithm, so every DEK wrapped with it becomes recoverable once a
+> cryptographically relevant quantum computer exists — a timeline that may itself be accelerated by
+> AI frontier models. Selecting the family for encryption prints a warning at startup. Prefer
+> [`ml-kem`](#ml-kem) for post-quantum key establishment, or [`aes-gcm`](#aes-gcm) for a symmetric
+> KEK that avoids RSA entirely.
+>
+> The family stays supported and is not scheduled for removal: a KMS plugin must keep reading the
+> data it already wrote. Migration is `serve rotation` — set `--algorithm-family=ml-kem` (or
+> `--algorithm-family=aes-gcm`) on the new KEK and `--old-algorithm-family=rsa-oaep` on the old one,
+> then let kube-apiserver rewrite every object before dropping the old KEK. That path is also
+> announced with a warning, saying it is the expected state while migrating.
 
 The only classical family where the plugin holds a *key pair* rather than a shared secret, and the
 only one that wraps a freshly generated content encryption key.

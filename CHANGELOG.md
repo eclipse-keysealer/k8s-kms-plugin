@@ -114,6 +114,18 @@ others were verified to be false positives and left alone.
 
 ### Changed
 
+- **`--algorithm-family=rsa-oaep` is deprecated for new keys and now says so at startup.**
+  RSA-OAEP is not post-quantum safe — Shor's algorithm recovers an RSA-wrapped DEK once a
+  cryptographically relevant quantum computer exists — so a `WARN` line is logged as soon as the
+  family is selected, naming `ml-kem` (post-quantum key establishment, FIPS 203) and `aes-gcm`
+  (symmetric KEK, no RSA involved) as the replacements, and pointing at the migration procedure.
+  `serve rotation --old-algorithm-family=rsa-oaep` logs its own warning, worded as the expected
+  state while migrating rather than as a mistake: keeping the old KEK is the only way to read what
+  was written under it. Nothing is removed and no data becomes unreadable — the family still works,
+  and the `algorithm-family` annotation on every object already records `rsa-oaep`, so the objects
+  that need rewriting are identifiable. The flag help, the README and
+  `docs/cryptographic-schemes.md` carry the same notice.
+
 - **Eclipse KeyPont dependencies bumped to the newest tag in each project: `crypto11/v2` to
   `v2.0.0-rc10`, `gose` to `v1.0.0-rc11` and `pkcs11-go` to `v1.4.0`.** `crypto11` `rc10`
   deprecates its `Cka*` attribute aliases in favour of pkcs11-go's `CKA_*` constants, so

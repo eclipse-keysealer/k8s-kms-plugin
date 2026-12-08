@@ -115,7 +115,7 @@
 
 # ------------------------------------------------------------------------------- Crypto ----------
 - term: "Algorithm family"
-  definition: "The wrapping scheme the plugin uses, chosen with --algorithm-family. One of aes-gcm, aes-cbc, rsa-oaep or ml-kem. Key size and parameter set are not configured, they are read from the key on the token."
+  definition: "The wrapping scheme the plugin uses, chosen with --algorithm-family. One of aes-gcm, aes-cbc, rsa-oaep or ml-kem. Key size and parameter set are not configured, they are read from the key on the token. rsa-oaep is deprecated for new keys: it is not post-quantum safe, so prefer ml-kem or aes-gcm."
 
 - term: "Advanced Encryption Standard"
   abbr: "AES"

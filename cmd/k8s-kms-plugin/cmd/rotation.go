@@ -62,6 +62,13 @@ The old KEK is described by a second, complete set of --old-* flags, so it may l
 token or another HSM than the active one. The active KEK keeps the flags of the parent "serve"
 command, including --socket: this command listens on that one socket.
 
+WARNING: --old-algorithm-family=rsa-oaep is deprecated but expected. Keeping the old KEK is the
+only way to read what was written under it, and rotating away from it — rsa-oaep to ml-kem or
+aes-gcm — is the migration the deprecation asks for, so this is announced at startup as a normal
+state rather than as a mistake. What to avoid is rsa-oaep as the active --algorithm-family, which
+is what new objects would be wrapped with. Nothing is removed either way.
+See https://github.com/eclipse-keysealer/k8s-kms-plugin/blob/master/docs/cryptographic-schemes.md#rsa-oaep
+
 Reference:
 
 - Kubernetes KMS rotation notes: https://kubernetes.io/docs/tasks/administer-cluster/kms-provider/#developing-a-kms-plugin-gRPC-server-notes-kms-v2
@@ -71,6 +78,8 @@ Reference:
 	Example: `
   # Active KEK on the command line, old KEK after the "rotation" subcommand.
   # Both PINs are prompted for, in that order, unless they come from the environment.
+  # Note the direction: aes-cbc out, rsa-oaep in. The discouraged one is rsa-oaep as the
+  # active family — rotate to ml-kem or aes-gcm instead, and use rsa-oaep only as the old KEK.
   k8s-kms-plugin serve \
     --socket /run/user/1000/k8s-kms-plugin.sock \
     --p11-lib /usr/lib/x86_64-linux-gnu/libtpm2_pkcs11.so.1 \
@@ -175,8 +184,9 @@ func init() {
 	// The old KEK itself
 	oldAlgFamilyDefault := AlgorithmFamilyAESGCM
 	rotationCmd.Flags().Var(&oldAlgFamilyDefault, "old-algorithm-family",
-		"Mechanism the old KEK was used with. One of: aes-gcm, aes-cbc, rsa-oaep, ml-kem. Required: "+
-			"data written under it cannot be read back with the wrong mechanism.")
+		"Mechanism the old KEK was used with. One of: aes-gcm, aes-cbc, rsa-oaep (deprecated, not "+
+			"post-quantum safe), ml-kem. Required: data written under it cannot be read back with "+
+			"the wrong mechanism.")
 	registerFixedCompletion(rotationCmd, "old-algorithm-family", "aes-gcm", "aes-cbc", "rsa-oaep", "ml-kem")
 	if err := rotationCmd.MarkFlagRequired("old-algorithm-family"); err != nil {
 		slog.Error("error marking flag required", "flag", "old-algorithm-family", "error", err)
@@ -211,6 +221,10 @@ func sanitizeRotationFlags(f *RotationFlags) error {
 	if err := validateAlgorithmFamily(f.OldAlgorithmFamily); err != nil {
 		return fmt.Errorf("--old-algorithm-family: %w", err)
 	}
+	// The old KEK is allowed to be RSA-OAEP — it is the only way to read what was written under
+	// it — so the notice here explains the migration rather than asking for a change; see
+	// deprecation.go.
+	warnDeprecatedOldAlgorithmFamily(AlgorithmFamily(f.OldAlgorithmFamily))
 	if len(f.OldP11Label) > maxCkaLabelBytes {
 		return fmt.Errorf("--old-p11-label: length %d exceeds maximum of %d bytes", len(f.OldP11Label), maxCkaLabelBytes)
 	}

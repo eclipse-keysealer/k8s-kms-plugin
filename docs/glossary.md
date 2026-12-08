@@ -17,7 +17,7 @@ this page is generated from it by `make glossary`.
 |------|------------|
 | **Additional Authenticated Data (AAD)** | Data covered by an AEAD authentication tag but not encrypted by it. The ml-kem family puts a version string and the KEM ciphertext there, which is what stops an attacker swapping the annotation. |
 | **Advanced Encryption Standard (AES)** | The block cipher behind the aes-gcm and aes-cbc families, and the one used to seal the seed in the ml-kem hybrid. |
-| **Algorithm family** | The wrapping scheme the plugin uses, chosen with --algorithm-family. One of aes-gcm, aes-cbc, rsa-oaep or ml-kem. Key size and parameter set are not configured, they are read from the key on the token. |
+| **Algorithm family** | The wrapping scheme the plugin uses, chosen with --algorithm-family. One of aes-gcm, aes-cbc, rsa-oaep or ml-kem. Key size and parameter set are not configured, they are read from the key on the token. rsa-oaep is deprecated for new keys: it is not post-quantum safe, so prefer ml-kem or aes-gcm. |
 | **Annotations** | An opaque map of small values that KMS v2 stores next to a ciphertext and hands back on decryption. The ml-kem family uses it to carry the KEM ciphertext; the budget is shared across all annotations, keys included. |
 | **Authenticated Encryption with Associated Data (AEAD)** | Encryption that also detects tampering, and can bind unencrypted context into that guarantee. AES-GCM is the AEAD used here. |
 | **cgo** | The Go facility for calling C code. The PKCS #11 bindings need it, so CGO_ENABLED=1 is required for every build and test of this project. |

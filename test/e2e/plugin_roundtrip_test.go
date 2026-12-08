@@ -11,6 +11,7 @@ import (
 	"os"
 	"os/exec"
 	"path/filepath"
+	"strings"
 	"testing"
 	"time"
 
@@ -66,6 +67,12 @@ func socketPath(t *testing.T) string {
 type pluginProcess struct {
 	cmd    *exec.Cmd
 	cancel context.CancelFunc
+	// logPath is the file both streams of the subprocess are written to. Tests read it to assert on
+	// what an operator would actually see on stderr — the startup notices are claims about the
+	// binary's behaviour, not about a function's return value, so reading the log is the only way to
+	// check them end to end. Empty for processes started with startPluginRaw/plugin_pin_test's
+	// hand-rolled command, which do not all use the same log naming.
+	logPath string
 }
 
 // startPlugin launches k8s-kms-plugin serve. Stdout+stderr go to a log file
@@ -105,7 +112,19 @@ func startPlugin(t *testing.T, socket string, extraArgs ...string) *pluginProces
 	cmd.Stderr = logFile
 	require.NoError(t, cmd.Start(), "start k8s-kms-plugin")
 
-	return &pluginProcess{cmd: cmd, cancel: cancel}
+	return &pluginProcess{cmd: cmd, cancel: cancel, logPath: logPath}
+}
+
+// logContains reports whether the running process has written substr to its log so far. It reads
+// the file rather than a buffer so the assertion holds for a process that outlives the call — which
+// is every plugin here. A read error is reported as "not contained": the log file is created before
+// the process starts, so a missing file is a harness bug the surrounding assertion will surface.
+func (p *pluginProcess) logContains(substr string) bool {
+	if p.logPath == "" {
+		return false
+	}
+	data, err := os.ReadFile(p.logPath)
+	return err == nil && strings.Contains(string(data), substr)
 }
 
 func (p *pluginProcess) stop() {
@@ -233,18 +252,22 @@ func kmsRoundtrip(t *testing.T, socket string) {
 // ── Per-algorithm test setup ──────────────────────────────────────────────────
 
 // runPluginTest is the shared harness: it starts the plugin with the given
-// flags, waits for the socket, then delegates to kmsRoundtrip.
-func runPluginTest(t *testing.T, extraArgs ...string) {
+// flags, waits for the socket, then delegates to kmsRoundtrip. The process is
+// returned so the caller can assert on what the plugin logged; it is stopped by
+// t.Cleanup, which runs after the test body — and therefore after any such
+// assertion — rather than when this function returns.
+func runPluginTest(t *testing.T, extraArgs ...string) *pluginProcess {
 	t.Helper()
 
 	sock := socketPath(t)
 	t.Cleanup(func() { os.Remove(sock) })
 
 	proc := startPlugin(t, sock, extraArgs...)
-	defer proc.stop()
+	t.Cleanup(proc.stop)
 
 	waitForSocket(t, sock)
 	kmsRoundtrip(t, sock)
+	return proc
 }
 
 // ── Tests ─────────────────────────────────────────────────────────────────────
@@ -261,10 +284,13 @@ func TestPlugin_AESGCM(t *testing.T) {
 			require.NoErrorf(t, err, "GenerateSecretKeyWithLabel AES-%d", bitSize)
 			t.Cleanup(func() { _ = key.Delete() })
 
-			runPluginTest(t,
+			proc := runPluginTest(t,
 				"--algorithm-family", string(providers.AlgAESGCM),
 				"--p11-key-label", label,
 			)
+			// The notice is specific to RSA-OAEP; a warning printed for every family is a warning
+			// nobody reads. Checked after the round-trip, so the startup path has definitely run.
+			requireNoDeprecationNotice(t, proc)
 		})
 	}
 }
@@ -296,6 +322,11 @@ func TestPlugin_AESCBC(t *testing.T) {
 }
 
 // TestPlugin_RSAOAEP tests RSA-2048 OAEP.
+//
+// It also covers the deprecation notice: RSA-OAEP is deprecated for new keys, and this proves both
+// halves of that decision end to end — the family still round-trips (a deprecation is not a
+// removal, and a KMS plugin must keep serving what it already wrote), and selecting it says so at
+// startup.
 func TestPlugin_RSAOAEP(t *testing.T) {
 	label := newLabel(t)
 
@@ -303,9 +334,17 @@ func TestPlugin_RSAOAEP(t *testing.T) {
 	require.NoError(t, err, "GenerateRSAKeyPairWithLabel 2048")
 	t.Cleanup(func() { _ = kp.Delete() })
 
-	runPluginTest(t,
+	proc := runPluginTest(t,
 		"--algorithm-family", string(providers.AlgRSAOAEP),
 		"--p11-key-label", label,
+	)
+
+	// The notice must name what to use instead; without that it is an obstacle with no way out.
+	requireDeprecationNotice(t, proc,
+		activeDeprecationNotice,
+		"post-quantum",
+		"ml-kem",
+		"aes-gcm",
 	)
 }
 
@@ -322,8 +361,10 @@ func TestPlugin_MLKEM(t *testing.T) {
 	}
 	t.Cleanup(func() { _ = kp.Delete() })
 
-	runPluginTest(t,
+	proc := runPluginTest(t,
 		"--algorithm-family", string(providers.AlgMLKEM),
 		"--p11-key-label", label,
 	)
+	// ML-KEM is the family the deprecation points at, so it must be the quiet one.
+	requireNoDeprecationNotice(t, proc)
 }

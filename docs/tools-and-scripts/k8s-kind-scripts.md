@@ -54,8 +54,8 @@ Everything is overridable via environment variables:
 | `PKCS11_MODULE` | `/usr/local/lib/softhsm/libsofthsm3.so`   | PKCS #11 library, printed in the next-steps hints |
 | `P11_LABEL`     | `k8s-kms-plugin-dev`                      | token label                                       |
 | `P11_PIN`       | `1234`                                    | token user PIN                                    |
-| `P11_KEY_LABEL` | `dev-rsa-2048-oaep`                       | KEK label                                         |
-| `ALGORITHM`     | `rsa-oaep`                                | `--algorithm-family` value                        |
+| `P11_KEY_LABEL` | `dev-ml-kem-768`                          | KEK label                                         |
+| `ALGORITHM`     | `ml-kem`                                  | `--algorithm-family` value                        |
 
 The PKCS #11 defaults match the development token created by
 [`create-dev-token`](./create-dev-token.md) — see
@@ -74,8 +74,8 @@ k8s-kms-plugin serve \
     --p11-lib   /usr/local/lib/softhsm/libsofthsm3.so \
     --p11-label k8s-kms-plugin-dev \
     --p11-pin   1234 \
-    --p11-key-label dev-rsa-2048-oaep \
-    --algorithm-family rsa-oaep &
+    --p11-key-label dev-ml-kem-768 \
+    --algorithm-family ml-kem &
 
 # 3. create the cluster
 export KIND_EXPERIMENTAL_PROVIDER=podman
