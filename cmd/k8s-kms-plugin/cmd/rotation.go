@@ -4,7 +4,6 @@
 package cmd
 
 import (
-	"context"
 	"fmt"
 	"log/slog"
 	"net"
@@ -149,11 +148,13 @@ Reference:
 			return
 		}
 
-		if err = grpcRotation(grpcUNIX, p); err != nil {
+		// Same serve loop as `serve`, including surfacing a fatal listener error so the
+		// process exits non-zero and its supervisor restarts it: see grpcServe.
+		if err = grpcServe(grpcUNIX, p); err != nil {
 			slog.Error("gRPC server error", "cobra_cmd", cmd.Use, "error", err)
 		}
 
-		return nil
+		return
 	},
 }
 
@@ -278,22 +279,6 @@ func initRotatedProvider() (pRot providers.Provider, err error) {
 		rotatedAlg,
 	); err != nil {
 		return
-	}
-	return
-}
-
-func grpcRotation(gl net.Listener, p providers.Provider) (err error) {
-	slog.Log(context.Background(), logging.LevelTrace, "grpcRotation")
-
-	// Same service, same bounds and same absence of reflection as `serve`: see newKMSGRPCServer.
-	gs := newKMSGRPCServer(p)
-
-	slog.Info("serving on socket", "address", gl.Addr().String())
-
-START:
-	if err = gs.Serve(gl); err != nil {
-		slog.Error("gRPC serve error", "error", err)
-		goto START
 	}
 	return
 }

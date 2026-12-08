@@ -82,6 +82,14 @@ others were verified to be false positives and left alone.
   default `GCMIVLength`, which the plugin does not override; a JWE produced by the `aes-gcm`
   family carries a 16-byte IV. `docs/cryptographic-schemes.md` and the glossary entry for
   *Nonce* now give the size per family, and where each IV comes from. No code change.
+- **`serve rotation` spun forever on a fatal gRPC listener error.** `grpcRotation` still carried
+  the `goto START` loop that was removed from `grpcServe`: `grpc.Server.Serve` closes its
+  listener before returning, so re-entering it failed instantly, and the loop turned one fatal
+  `Accept` error into a tight CPU spin and a per-iteration `slog.Error` flood. The socket was
+  already dead, so the process stayed up while serving nothing, and a supervisor saw no failure to
+  restart. `serve rotation` now calls the same `grpcServe` as `serve` rather than a second copy,
+  and its `RunE` returns the error instead of discarding it — the discarded error would have
+  produced exit 0 even with the loop fixed.
 
 ### Removed
 
