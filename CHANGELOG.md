@@ -82,6 +82,17 @@ others were verified to be false positives and left alone.
   default `GCMIVLength`, which the plugin does not override; a JWE produced by the `aes-gcm`
   family carries a 16-byte IV. `docs/cryptographic-schemes.md` and the glossary entry for
   *Nonce* now give the size per family, and where each IV comes from. No code change.
+- **The module builds on 32-bit targets (`linux/386`, `linux/arm`).** The
+  minimum `pkcs11-go` is now
+  [`v1.4.2`](https://github.com/eclipse-keypont/pkcs11-go/releases/tag/v1.4.2),
+  which fixed four `CK_ULONG`-to-`size_t` conversions in the binding's cgo shim
+  that fail to compile under ILP32 only (`pkcs11-go#58`).
+- **The 4-byte `CKA_VALUE_LEN` decoding is now tested.** That is the branch a
+  32-bit target takes; it was previously unreachable on every architecture the
+  suite ran on. The decoding moved out of `aesGcmAlgFromKey` into
+  `aesGcmAlgFromValueLen`, with a table test covering both the 4- and 8-byte
+  widths, wrong widths, an unsupported key length, and a 64-bit length that must
+  not be truncated to its low half.
 
 ### Removed
 
@@ -257,6 +268,12 @@ others were verified to be false positives and left alone.
   exactly when it had findings, and passed when it had none. A `jq` step now drops the
   duplicate stacks (order-preserving) before the upload, so findings still reach the
   Security tab. Upstream `golang/vuln` has not fixed `stacks()` as of the pinned revision.
+
+- **CI builds `linux/386` and `linux/arm` (armv7) in addition to amd64.** The
+  plugin links the PKCS#11 stack through cgo, so an ILP32-only break in the
+  binding underneath it could not be seen by an amd64-only matrix. Both entries
+  run `go vet ./...` and `go build ./...` with `CGO_ENABLED=1` forced, since it
+  defaults to `0` for a cross target.
 
 ## v1.0.0 — first stable release: KMS v2, PKCS#11 v3.2 and ML-KEM
 
