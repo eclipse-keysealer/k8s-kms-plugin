@@ -137,6 +137,13 @@ others were verified to be false positives and left alone.
 
 ### Changed
 
+- **`crypto11/v2` moved from v2.0.0 to `v2.0.3`.** That release raises crypto11's own
+  minimum `pkcs11-go` to v1.6.2 — the version this branch moves to — so the whole stack resolves
+  one binding rather than a newer `pkcs11-go` on top of a crypto11 that asked for v1.4.2. It
+  changes no public API: it adds REUSE 3.3 headers and `LICENSES/`, collapses the local checks
+  into `make precommit`, and adds `make repack-check` for the Debian repack. `internal/pool`
+  stays Apache-2.0 and the module stays MIT, so `NOTICE.md` only follows the tags.
+
 - **Go bumped from 1.27.3 to 1.27.5** (`go` directive in `go.mod`, `.go-version`, the
   `GOLANG_VERSION` build arg in the `Containerfile`, and the version references in
   `docs/installation.md`). Both patch releases in between are security releases: go1.27.4 fixes
