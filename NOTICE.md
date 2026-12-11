@@ -6,8 +6,8 @@ This project uses the following third-party Go modules.
 | ------------------------------------------------------ | ------------ | ---------------------------------------------------------------------------------------------- |
 | `github.com/clipperhouse/uax29/v2/graphemes`           | MIT          | [Link](https://github.com/clipperhouse/uax29/blob/v2.7.0/LICENSE)                              |
 | `github.com/cpuguy83/go-md2man/v2/md2man`              | MIT          | [Link](https://github.com/cpuguy83/go-md2man/blob/v2.0.7/LICENSE.md)                           |
-| `github.com/eclipse-keypont/crypto11/v2`               | MIT          | [Link](https://github.com/eclipse-keypont/crypto11/blob/v2.0.0-rc10/LICENSE)                   |
-| `github.com/eclipse-keypont/crypto11/v2/internal/pool` | Apache-2.0   | [Link](https://github.com/eclipse-keypont/crypto11/blob/v2.0.0-rc10/internal/pool/LICENSE)     |
+| `github.com/eclipse-keypont/crypto11/v2`               | MIT          | [Link](https://github.com/eclipse-keypont/crypto11/blob/v2.0.0/LICENSE)                        |
+| `github.com/eclipse-keypont/crypto11/v2/internal/pool` | Apache-2.0   | [Link](https://github.com/eclipse-keypont/crypto11/blob/v2.0.0/internal/pool/LICENSE)          |
 | `github.com/eclipse-keypont/gose`                      | MIT          | [Link](https://github.com/eclipse-keypont/gose/blob/v1.0.0-rc11/LICENSE)                       |
 | `github.com/eclipse-keypont/pkcs11-go`                 | MIT          | [Link](https://github.com/eclipse-keypont/pkcs11-go/blob/v1.4.0/LICENSE)                       |
 | `github.com/go-viper/mapstructure/v2`                  | MIT          | [Link](https://github.com/go-viper/mapstructure/blob/v2.5.0/LICENSE)                           |
@@ -31,10 +31,10 @@ This project uses the following third-party Go modules.
 | `github.com/spf13/cobra`                               | Apache-2.0   | [Link](https://github.com/spf13/cobra/blob/v1.10.2/LICENSE.txt)                                |
 | `github.com/spf13/pflag`                               | BSD-3-Clause | [Link](https://github.com/spf13/pflag/blob/v1.0.10/LICENSE)                                    |
 | `go.yaml.in/yaml/v3`                                   | MIT          | [Link](https://github.com/yaml/go-yaml/blob/v3.0.5/LICENSE)                                    |
-| `golang.org/x/net`                                     | BSD-3-Clause | [Link](https://cs.opensource.google/go/x/net/+/v0.61.0:LICENSE)                                |
-| `golang.org/x/sys/unix`                                | BSD-3-Clause | [Link](https://cs.opensource.google/go/x/sys/+/v0.49.0:LICENSE)                                |
-| `golang.org/x/term`                                    | BSD-3-Clause | [Link](https://cs.opensource.google/go/x/term/+/v0.47.0:LICENSE)                               |
-| `golang.org/x/text`                                    | BSD-3-Clause | [Link](https://cs.opensource.google/go/x/text/+/v0.43.0:LICENSE)                               |
+| `golang.org/x/net`                                     | BSD-3-Clause | [Link](https://cs.opensource.google/go/x/net/+/v0.64.0:LICENSE)                                |
+| `golang.org/x/sys/unix`                                | BSD-3-Clause | [Link](https://cs.opensource.google/go/x/sys/+/v0.50.0:LICENSE)                                |
+| `golang.org/x/term`                                    | BSD-3-Clause | [Link](https://cs.opensource.google/go/x/term/+/v0.48.0:LICENSE)                               |
+| `golang.org/x/text`                                    | BSD-3-Clause | [Link](https://cs.opensource.google/go/x/text/+/v0.44.0:LICENSE)                               |
 | `google.golang.org/genproto/googleapis/rpc/status`     | Apache-2.0   | [Link](https://github.com/googleapis/go-genproto/blob/fad411399dd8/googleapis/rpc/LICENSE)     |
 | `google.golang.org/grpc`                               | Apache-2.0   | [Link](https://github.com/grpc/grpc-go/blob/v1.84.0/LICENSE)                                   |
 | `google.golang.org/protobuf`                           | BSD-3-Clause | [Link](https://github.com/protocolbuffers/protobuf-go/blob/v1.36.12/LICENSE)                   |
