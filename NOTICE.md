@@ -6,10 +6,10 @@ This project uses the following third-party Go modules.
 | ------------------------------------------------------ | ------------ | ---------------------------------------------------------------------------------------------- |
 | `github.com/clipperhouse/uax29/v2/graphemes`           | MIT          | [Link](https://github.com/clipperhouse/uax29/blob/v2.7.0/LICENSE)                              |
 | `github.com/cpuguy83/go-md2man/v2/md2man`              | MIT          | [Link](https://github.com/cpuguy83/go-md2man/blob/v2.0.7/LICENSE.md)                           |
-| `github.com/eclipse-keypont/crypto11/v2`               | MIT          | [Link](https://github.com/eclipse-keypont/crypto11/blob/v2.0.0/LICENSE)                        |
-| `github.com/eclipse-keypont/crypto11/v2/internal/pool` | Apache-2.0   | [Link](https://github.com/eclipse-keypont/crypto11/blob/v2.0.0/internal/pool/LICENSE)          |
+| `github.com/eclipse-keypont/crypto11/v2`               | MIT          | [Link](https://github.com/eclipse-keypont/crypto11/blob/v2.0.3/LICENSE)                        |
+| `github.com/eclipse-keypont/crypto11/v2/internal/pool` | Apache-2.0   | [Link](https://github.com/eclipse-keypont/crypto11/blob/v2.0.3/internal/pool/LICENSE)          |
 | `github.com/eclipse-keypont/gose`                      | MIT          | [Link](https://github.com/eclipse-keypont/gose/blob/v1.0.0-rc11/LICENSE)                       |
-| `github.com/eclipse-keypont/pkcs11-go`                 | MIT          | [Link](https://github.com/eclipse-keypont/pkcs11-go/blob/v1.4.0/LICENSE)                       |
+| `github.com/eclipse-keypont/pkcs11-go`                 | MIT          | [Link](https://github.com/eclipse-keypont/pkcs11-go/blob/v1.6.2/LICENSE)                       |
 | `github.com/go-viper/mapstructure/v2`                  | MIT          | [Link](https://github.com/go-viper/mapstructure/blob/v2.5.0/LICENSE)                           |
 | `github.com/google/uuid`                               | BSD-3-Clause | [Link](https://github.com/google/uuid/blob/v1.6.0/LICENSE)                                     |
 | `github.com/hashicorp/go-version`                      | MPL-2.0      | [Link](https://github.com/hashicorp/go-version/blob/v1.9.0/LICENSE)                            |
@@ -30,7 +30,7 @@ This project uses the following third-party Go modules.
 | `github.com/russross/blackfriday/v2`                   | BSD-2-Clause | [Link](https://github.com/russross/blackfriday/blob/v2.1.0/LICENSE.txt)                        |
 | `github.com/spf13/cobra`                               | Apache-2.0   | [Link](https://github.com/spf13/cobra/blob/v1.10.2/LICENSE.txt)                                |
 | `github.com/spf13/pflag`                               | BSD-3-Clause | [Link](https://github.com/spf13/pflag/blob/v1.0.10/LICENSE)                                    |
-| `go.yaml.in/yaml/v3`                                   | MIT          | [Link](https://github.com/yaml/go-yaml/blob/v3.0.5/LICENSE)                                    |
+| `go.yaml.in/yaml/v3`                                   | MIT          | [Link](https://github.com/yaml/go-yaml/blob/v3.0.6/LICENSE)                                    |
 | `golang.org/x/net`                                     | BSD-3-Clause | [Link](https://cs.opensource.google/go/x/net/+/v0.64.0:LICENSE)                                |
 | `golang.org/x/sys/unix`                                | BSD-3-Clause | [Link](https://cs.opensource.google/go/x/sys/+/v0.50.0:LICENSE)                                |
 | `golang.org/x/term`                                    | BSD-3-Clause | [Link](https://cs.opensource.google/go/x/term/+/v0.48.0:LICENSE)                               |

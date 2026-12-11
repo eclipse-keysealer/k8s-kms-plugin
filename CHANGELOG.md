@@ -90,6 +90,21 @@ others were verified to be false positives and left alone.
   restart. `serve rotation` now calls the same `grpcServe` as `serve` rather than a second copy,
   and its `RunE` returns the error instead of discarding it — the discarded error would have
   produced exit 0 even with the loop fixed.
+- **The module builds on 32-bit targets (`linux/386`, `linux/arm`).** The
+  minimum `pkcs11-go` is now
+  [`v1.6.2`](https://github.com/eclipse-keypont/pkcs11-go/releases/tag/v1.6.2).
+  That line carries the [`v1.4.2`](https://github.com/eclipse-keypont/pkcs11-go/releases/tag/v1.4.2)
+  fix for four `CK_ULONG`-to-`size_t` conversions in the binding's cgo shim, which fail to
+  compile under ILP32 only (`pkcs11-go#58`); `v1.5` adds an opt-in `pkcs11_system_headers`
+  build tag for distributions that cannot vendor the OASIS headers, and `v1.6` normalises the
+  generated constants, adding the NSS spellings of existing names and dropping NSS internals
+  that are not PKCS #11 constants. Neither removes anything this plugin uses.
+- **The 4-byte `CKA_VALUE_LEN` decoding is now tested.** That is the branch a
+  32-bit target takes; it was previously unreachable on every architecture the
+  suite ran on. The decoding moved out of `aesGcmAlgFromKey` into
+  `aesGcmAlgFromValueLen`, with a table test covering both the 4- and 8-byte
+  widths, wrong widths, an unsupported key length, and a 64-bit length that must
+  not be truncated to its low half.
 
 ### Removed
 
@@ -121,6 +136,13 @@ others were verified to be false positives and left alone.
   instead of silently doing nothing. They are also dropped from `configs/config.example.yaml`.
 
 ### Changed
+
+- **`crypto11/v2` moved from v2.0.0 to `v2.0.3`.** That release raises crypto11's own
+  minimum `pkcs11-go` to v1.6.2 — the version this branch moves to — so the whole stack resolves
+  one binding rather than a newer `pkcs11-go` on top of a crypto11 that asked for v1.4.2. It
+  changes no public API: it adds REUSE 3.3 headers and `LICENSES/`, collapses the local checks
+  into `make precommit`, and adds `make repack-check` for the Debian repack. `internal/pool`
+  stays Apache-2.0 and the module stays MIT, so `NOTICE.md` only follows the tags.
 
 - **Go bumped from 1.27.3 to 1.27.5** (`go` directive in `go.mod`, `.go-version`, the
   `GOLANG_VERSION` build arg in the `Containerfile`, and the version references in
@@ -283,6 +305,12 @@ others were verified to be false positives and left alone.
   exactly when it had findings, and passed when it had none. A `jq` step now drops the
   duplicate stacks (order-preserving) before the upload, so findings still reach the
   Security tab. Upstream `golang/vuln` has not fixed `stacks()` as of the pinned revision.
+
+- **CI builds `linux/386` and `linux/arm` (armv7) in addition to amd64.** The
+  plugin links the PKCS#11 stack through cgo, so an ILP32-only break in the
+  binding underneath it could not be seen by an amd64-only matrix. Both entries
+  run `go vet ./...` and `go build ./...` with `CGO_ENABLED=1` forced, since it
+  defaults to `0` for a cross target.
 
 ## v1.0.0 — first stable release: KMS v2, PKCS#11 v3.2 and ML-KEM
 
