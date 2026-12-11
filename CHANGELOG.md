@@ -122,6 +122,24 @@ others were verified to be false positives and left alone.
 
 ### Changed
 
+- **Go bumped from 1.27.3 to 1.27.5** (`go` directive in `go.mod`, `.go-version`, the
+  `GOLANG_VERSION` build arg in the `Containerfile`, and the version references in
+  `docs/installation.md`). Both patch releases in between are security releases: go1.27.4 fixes
+  `GO-2026-6859` ("HTTP/1 server crash due to `MaxBytesReader` header race in `net/http`"), and
+  go1.27.5 fixes `GO-2026-7038` (excessive memory consumption from unused JSON errors in
+  `encoding/json`), `GO-2026-7051` (excessive CPU consumption in IDNA processing in `net/http`)
+  and `GO-2026-7052` (excessive CPU usage in `ReverseProxy` when forwarding many trailers).
+  `govulncheck` reported all four on go1.27.3.
+
+- **`golang.org/x/net` raised from `v0.61.0` to `v0.64.0`.** The vendored copy carries its own
+  fixes for `GO-2026-7051` and `GO-2026-7052`, which `govulncheck` reported against `v0.61.0`
+  independently of the toolchain. The indirect `golang.org/x/sys`, `golang.org/x/text` and
+  `golang.org/x/term` moves with it.
+
+- **`NOTICE.md` regenerated.** The committed copy still named `crypto11/v2 v2.0.0-rc10`, left
+  behind by the previous dependency refresh; it now reflects `go.mod` and the `golang.org/x/`
+  versions above.
+
 - **`--algorithm-family=rsa-oaep` is deprecated for new keys and now says so at startup.**
   RSA-OAEP is not post-quantum safe — Shor's algorithm recovers an RSA-wrapped DEK once a
   cryptographically relevant quantum computer exists — so a `WARN` line is logged as soon as the
