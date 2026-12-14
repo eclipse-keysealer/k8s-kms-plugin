@@ -4,6 +4,11 @@ description: "Auto-generated command reference for k8s-kms-plugin."
 weight: 1
 generator: "k8s-kms-plugin docs -f markdown"
 ---
+<!--
+SPDX-FileCopyrightText: 2026 Thales Group and the k8s-kms-plugin Contributors
+SPDX-FileCopyrightText: 2026 Contributors to the Eclipse KeySealer project
+SPDX-License-Identifier: MIT
+-->
 
 This documentation is auto-generated from `k8s-kms-plugin`.
 Do not edit these files by hand: change the cobra command and run `make doc`.

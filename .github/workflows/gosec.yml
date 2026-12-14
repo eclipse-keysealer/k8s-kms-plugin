@@ -1,3 +1,7 @@
+# SPDX-FileCopyrightText: 2026 Thales Group and the k8s-kms-plugin Contributors
+# SPDX-FileCopyrightText: 2026 Contributors to the Eclipse KeySealer project
+# SPDX-License-Identifier: MIT
+
 # .github/workflows/gosec.yml
 #
 # Runs gosec (https://github.com/securego/gosec) — a static-analysis security

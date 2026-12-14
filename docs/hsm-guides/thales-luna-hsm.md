@@ -2,6 +2,11 @@
 title: "Thales Luna HSM"
 weight: 60
 ---
+<!--
+SPDX-FileCopyrightText: 2026 Thales Group and the k8s-kms-plugin Contributors
+SPDX-FileCopyrightText: 2026 Contributors to the Eclipse KeySealer project
+SPDX-License-Identifier: MIT
+-->
 
 Thales publishes its own integration guide for Luna HSMs, and that guide documents **this plugin** —
 it installs `k8s-kms-plugin` from the Eclipse KeySealer releases and configures `kube-apiserver`

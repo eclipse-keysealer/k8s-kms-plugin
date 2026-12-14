@@ -1,3 +1,7 @@
+// SPDX-FileCopyrightText: 2026 Thales Group and the k8s-kms-plugin Contributors
+// SPDX-FileCopyrightText: 2026 Contributors to the Eclipse KeySealer project
+// SPDX-License-Identifier: MIT
+
 module github.com/eclipse-keysealer/k8s-kms-plugin
 
 go 1.27.5

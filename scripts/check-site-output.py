@@ -1,5 +1,6 @@
 #!/usr/bin/env python3
 # SPDX-FileCopyrightText: 2026 Thales Group and the k8s-kms-plugin Contributors
+# SPDX-FileCopyrightText: 2026 Contributors to the Eclipse KeySealer project
 # SPDX-License-Identifier: MIT
 
 """Verify a built Hugo site: local references resolve and in-page anchors exist.

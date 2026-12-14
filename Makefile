@@ -1,7 +1,8 @@
 # SPDX-FileCopyrightText: 2026 Thales Group and the k8s-kms-plugin Contributors
+# SPDX-FileCopyrightText: 2026 Contributors to the Eclipse KeySealer project
 # SPDX-License-Identifier: MIT
 
-.PHONY: all lint lint-fix vet gosec govulncheck glossary glossary-check check-doc-links check-site site site-serve site-clean build build-linux-amd64 build-linux-amd64-debug build-linux-arm64 build-linux-arm64-debug build-linux-riscv64 build-linux-riscv64-debug coverage test test-integration test-e2e fuzz doc notices image image-from-source release release-local-test get-ldflags check-version clean
+.PHONY: all lint lint-fix vet gosec govulncheck glossary glossary-check check-doc-links check-site site site-serve site-clean build build-linux-amd64 build-linux-amd64-debug build-linux-arm64 build-linux-arm64-debug build-linux-riscv64 build-linux-riscv64-debug coverage test test-integration test-e2e fuzz doc notices check-notices reuse image image-from-source release release-local-test get-ldflags check-version clean
 
 all: build-linux-amd64 build-linux-arm64 build-linux-riscv64
 
@@ -108,6 +109,35 @@ notices:
 		   mv NOTICE.md.aligned NOTICE.md; } || { rm -f NOTICE.md.tmp NOTICE.md.all.tmp NOTICE.md.test.tmp NOTICE.md.new NOTICE.md.aligned; exit 1; }
 		@rm -f NOTICE.md.tmp NOTICE.md.all.tmp NOTICE.md.test.tmp NOTICE.md.new
 		@echo "NOTICE.md generated"
+
+## REUSE compliance
+# Every file declares its copyright holder and SPDX licence under the FSFE REUSE
+# specification v3.3 (https://reuse.software) — the same check as the CI REUSE
+# workflow. The licence text lives in LICENSES/, and the files that cannot carry a
+# comment header (go.sum, .go-version, the diagram exports, the Hugo site) are
+# declared in REUSE.toml.
+#
+# Install the linter:
+#   pipx install reuse
+REUSE ?= reuse
+
+reuse:
+	$(call require,$(REUSE),pipx install reuse)
+	@cmp -s LICENSE LICENSES/MIT.txt || { \
+	    echo "LICENSES/MIT.txt has drifted from LICENSE."; \
+	    echo "REUSE reads LICENSES/, humans and Debian read LICENSE:"; \
+	    echo "  cp LICENSE LICENSES/MIT.txt"; \
+	    exit 1; \
+	}
+	$(REUSE) lint
+
+# NOTICE.md drift, without go-licenses: the released tool (v1.6.0, what `@latest`
+# installs) fails when the package graph reaches the standard library's `weak`
+# package (google/go-licenses#128), so `make notices` needs a build carrying that
+# fix while this check needs nothing but the go command. The CI REUSE workflow
+# runs it.
+check-notices:
+	./scripts/check-notices.sh
 
 ## Lint
 GOLANGCI_LINT ?= golangci-lint

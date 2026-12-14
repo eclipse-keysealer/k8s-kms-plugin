@@ -1,3 +1,9 @@
+<!--
+SPDX-FileCopyrightText: 2026 Thales Group and the k8s-kms-plugin Contributors
+SPDX-FileCopyrightText: 2026 Contributors to the Eclipse KeySealer project
+SPDX-License-Identifier: MIT
+-->
+
 # `grpcurl` round-trip scripts
 
 Exercise the KMS v2 gRPC API (`Status`, `Encrypt`, `Decrypt`) against a running

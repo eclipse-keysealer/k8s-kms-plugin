@@ -1,4 +1,4 @@
-// SPDX-FileCopyrightText: 2026 Eclipse KeySealer project maintainers
+// SPDX-FileCopyrightText: 2026 Contributors to the Eclipse KeySealer project
 // SPDX-License-Identifier: MIT
 
 package e2e

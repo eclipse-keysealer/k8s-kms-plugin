@@ -1,3 +1,9 @@
+<!--
+SPDX-FileCopyrightText: 2026 Thales Group and the k8s-kms-plugin Contributors
+SPDX-FileCopyrightText: 2026 Contributors to the Eclipse KeySealer project
+SPDX-License-Identifier: MIT
+-->
+
 # `k8s-kms-plugin` 🔐
 
 <!-- Badges: every one is drawn by shields.io with style=flat-square, so they share a height, a
@@ -156,3 +162,14 @@ See [Development & Debugging](./docs/development.md) for the full development se
 # Licence
 
 [MIT](./LICENSE) — see [`NOTICE.md`](./NOTICE.md) for third-party dependency licences.
+
+Every file declares its copyright holder and licence with `SPDX-FileCopyrightText` and
+`SPDX-License-Identifier` tags under the [REUSE specification](https://reuse.software) v3.3. `make
+reuse` lints that locally; the REUSE workflow runs it, and the `NOTICE.md` drift check (`make
+check-notices`), on every push. The files that cannot carry a comment — `go.sum`, `.go-version`, the
+diagram exports, the Hugo site — are declared in [`REUSE.toml`](./REUSE.toml).
+
+A file carries two holder lines where both apply, because the plugin spans two eras: work Thales Group
+wrote before the project moved to the Eclipse Foundation, and work since. Both are real. `Copyright
+(c) …` appears only in `LICENSE` and `LICENSES/MIT.txt`, where the MIT text needs it; the tags carry
+the holder alone, as the [REUSE FAQ](https://reuse.software/faq/#standard-copyright) recommends.
