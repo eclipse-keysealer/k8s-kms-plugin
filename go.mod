@@ -5,7 +5,7 @@ go 1.27.5
 require (
 	github.com/creack/pty v1.1.24
 	github.com/eclipse-keypont/crypto11/v2 v2.0.3
-	github.com/eclipse-keypont/gose v1.0.0-rc11
+	github.com/eclipse-keypont/gose v1.0.0-rc.12
 	github.com/eclipse-keypont/pkcs11-go v1.6.2
 	github.com/google/uuid v1.6.0
 	github.com/hashicorp/go-version v1.9.0

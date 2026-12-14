@@ -137,6 +137,12 @@ others were verified to be false positives and left alone.
 
 ### Changed
 
+- **`gose v1.0.0-rc11 → v1.0.0-rc.12`.** That release moves gose to `crypto11/v2 v2.0.3`
+  and `pkcs11-go v1.6.2`, the versions this branch names directly, so the declared graph
+  matches what the build resolves instead of a gose still asking for the previous stack.
+  No public API used by the plugin changed; the same release folds the 32-bit build fix
+  and the `linux/386` + `linux/arm` CI legs into its `v1.0.0` changelog section.
+
 - **`crypto11/v2` moved from v2.0.0 to `v2.0.3`.** That release raises crypto11's own
   minimum `pkcs11-go` to v1.6.2 — the version this branch moves to — so the whole stack resolves
   one binding rather than a newer `pkcs11-go` on top of a crypto11 that asked for v1.4.2. It
