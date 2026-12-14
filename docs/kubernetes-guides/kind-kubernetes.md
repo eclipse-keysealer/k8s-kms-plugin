@@ -2,6 +2,11 @@
 title: "KinD"
 weight: 10
 ---
+<!--
+SPDX-FileCopyrightText: 2026 Thales Group and the k8s-kms-plugin Contributors
+SPDX-FileCopyrightText: 2026 Contributors to the Eclipse KeySealer project
+SPDX-License-Identifier: MIT
+-->
 
 This guide explains how to run a [`KinD`](https://kind.sigs.k8s.io/) (**K**ubernetes **in D**ocker or Podman) cluster against a
 local `k8s-kms-plugin serve` instance listening on a unix socket, with **Podman** as the container provider

@@ -6,6 +6,11 @@ labels: enhancement
 assignees: ''
 
 ---
+<!--
+SPDX-FileCopyrightText: 2026 Thales Group and the k8s-kms-plugin Contributors
+SPDX-FileCopyrightText: 2026 Contributors to the Eclipse KeySealer project
+SPDX-License-Identifier: MIT
+-->
 
 ## Is your feature request related to a problem? Please describe.
 > A clear and concise description of what the problem is. Ex. I'm always frustrated when [...]

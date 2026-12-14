@@ -2,6 +2,11 @@
 title: "YubiHSM 2"
 weight: 50
 ---
+<!--
+SPDX-FileCopyrightText: 2026 Thales Group and the k8s-kms-plugin Contributors
+SPDX-FileCopyrightText: 2026 Contributors to the Eclipse KeySealer project
+SPDX-License-Identifier: MIT
+-->
 
 This guide will help you to set up a YubiHSM 2 and make it work with `k8s-kms-plugin` in a **non production environment**.
 

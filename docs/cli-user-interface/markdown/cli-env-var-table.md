@@ -4,6 +4,11 @@ description: "Every k8s-kms-plugin flag with its environment variable, config fi
 weight: 5
 generator: "k8s-kms-plugin docs -f markdown"
 ---
+<!--
+SPDX-FileCopyrightText: 2026 Thales Group and the k8s-kms-plugin Contributors
+SPDX-FileCopyrightText: 2026 Contributors to the Eclipse KeySealer project
+SPDX-License-Identifier: MIT
+-->
 
 | Command | Flags (long) | Flags (short) | Env Var | Config File Keys | Default Value | Type | Persistent Flag | Usage |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- |

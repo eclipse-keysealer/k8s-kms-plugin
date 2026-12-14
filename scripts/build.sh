@@ -1,4 +1,7 @@
 #!/usr/bin/env bash
+# SPDX-FileCopyrightText: 2026 Thales Group and the k8s-kms-plugin Contributors
+# SPDX-FileCopyrightText: 2026 Contributors to the Eclipse KeySealer project
+# SPDX-License-Identifier: MIT
 
 # ENV
 CURRENT_PATH="$(realpath "$0")"

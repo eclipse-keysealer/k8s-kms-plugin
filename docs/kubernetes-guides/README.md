@@ -2,6 +2,11 @@
 title: "Kubernetes integration guides"
 weight: 60
 ---
+<!--
+SPDX-FileCopyrightText: 2026 Thales Group and the k8s-kms-plugin Contributors
+SPDX-FileCopyrightText: 2026 Contributors to the Eclipse KeySealer project
+SPDX-License-Identifier: MIT
+-->
 
 How to make a cluster's `kube-apiserver` encrypt its Secrets through a running
 `k8s-kms-plugin`. One page per distribution, covering the `EncryptionConfiguration`, how the

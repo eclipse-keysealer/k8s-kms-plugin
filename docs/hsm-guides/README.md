@@ -2,6 +2,11 @@
 title: "HSM & TPM guides"
 weight: 50
 ---
+<!--
+SPDX-FileCopyrightText: 2026 Thales Group and the k8s-kms-plugin Contributors
+SPDX-FileCopyrightText: 2026 Contributors to the Eclipse KeySealer project
+SPDX-License-Identifier: MIT
+-->
 
 How to set up a PKCS #11 provider and point `k8s-kms-plugin serve` at it. One page per device,
 covering installation, creating the keys for each algorithm family, and the matching `serve`

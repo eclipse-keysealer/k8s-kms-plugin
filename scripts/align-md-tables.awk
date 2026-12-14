@@ -1,4 +1,8 @@
 #!/usr/bin/awk -f
+# SPDX-FileCopyrightText: 2026 Thales Group and the k8s-kms-plugin Contributors
+# SPDX-FileCopyrightText: 2026 Contributors to the Eclipse KeySealer project
+# SPDX-License-Identifier: MIT
+
 #
 # Align the columns of every GitHub-flavored Markdown table read on stdin and
 # write the result to stdout. Non-table lines pass through untouched.

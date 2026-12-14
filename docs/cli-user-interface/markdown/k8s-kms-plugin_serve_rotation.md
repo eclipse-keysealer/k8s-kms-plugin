@@ -4,6 +4,11 @@ description: "Serve KMS v2 and also decrypt data written under a previous KEK"
 weight: 90
 generator: "k8s-kms-plugin docs -f markdown"
 ---
+<!--
+SPDX-FileCopyrightText: 2026 Thales Group and the k8s-kms-plugin Contributors
+SPDX-FileCopyrightText: 2026 Contributors to the Eclipse KeySealer project
+SPDX-License-Identifier: MIT
+-->
 
 ## k8s-kms-plugin serve rotation
 

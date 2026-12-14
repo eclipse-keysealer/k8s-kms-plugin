@@ -1,4 +1,8 @@
 #!/bin/bash -eu
+# SPDX-FileCopyrightText: 2026 Thales Group and the k8s-kms-plugin Contributors
+# SPDX-FileCopyrightText: 2026 Contributors to the Eclipse KeySealer project
+# SPDX-License-Identifier: MIT
+
 # Injects the driver plugin into a shared volume.
 # See README.md for background.
 

@@ -2,6 +2,11 @@
 title: "CKA_ID vs CKA_LABEL"
 weight: 91
 ---
+<!--
+SPDX-FileCopyrightText: 2026 Thales Group and the k8s-kms-plugin Contributors
+SPDX-FileCopyrightText: 2026 Contributors to the Eclipse KeySealer project
+SPDX-License-Identifier: MIT
+-->
 
 Every key `k8s-kms-plugin` uses on the HSM — the KEK, and the HMAC key for `aes-cbc` — is identified
 by two independent PKCS #11 attributes, and the CLI lets you name a key by either one:

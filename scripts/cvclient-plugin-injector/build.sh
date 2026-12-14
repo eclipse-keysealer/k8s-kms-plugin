@@ -1,4 +1,8 @@
 #!/bin/bash
+# SPDX-FileCopyrightText: 2026 Thales Group and the k8s-kms-plugin Contributors
+# SPDX-FileCopyrightText: 2026 Contributors to the Eclipse KeySealer project
+# SPDX-License-Identifier: MIT
+
 # This script builds a container image to inject the Thales Luna HSM
 # PKCS11 driver and related utilties into a specified target directory.
 # See thales-injector/README.md for background.

@@ -2,6 +2,11 @@
 title: "Thales eToken Fusion"
 weight: 40
 ---
+<!--
+SPDX-FileCopyrightText: 2026 Thales Group and the k8s-kms-plugin Contributors
+SPDX-FileCopyrightText: 2026 Contributors to the Eclipse KeySealer project
+SPDX-License-Identifier: MIT
+-->
 
 This guide describes how to set up a Thales eToken Fusion with `k8s-kms-plugin` in a **non production environment**.
 

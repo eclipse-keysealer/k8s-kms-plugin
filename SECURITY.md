@@ -1,5 +1,5 @@
 <!--
-SPDX-FileCopyrightText: Copyright (c) 2026 The Eclipse Foundation and k8s-kms-plugin Authors
+SPDX-FileCopyrightText: 2026 Contributors to the Eclipse KeySealer project
 SPDX-License-Identifier: MIT
 -->
 
