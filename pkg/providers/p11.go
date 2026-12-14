@@ -470,14 +470,24 @@ func aesGcmAlgFromKey(ctx *crypto11.Context, key *crypto11.SecretKey) (jose.Alg,
 	if err != nil {
 		return "", fmt.Errorf("cannot read CKA_VALUE_LEN: %w", err)
 	}
+	return aesGcmAlgFromValueLen(attr.Value)
+}
+
+// aesGcmAlgFromValueLen maps the raw bytes of a CKA_VALUE_LEN attribute to an
+// AES-GCM algorithm. CKA_VALUE_LEN is a CK_ULONG, whose width comes from the C
+// ABI of the token's module rather than from this binary: 8 bytes under LP64, 4
+// on a 32-bit target, and some modules return a value narrower than their own
+// CK_ULONG. Both widths are decoded, in the platform's native byte order,
+// because the module writes the number the way its C compiler lays it out.
+func aesGcmAlgFromValueLen(value []byte) (jose.Alg, error) {
 	var keyLenBytes uint64
-	switch len(attr.Value) {
+	switch len(value) {
 	case 4:
-		keyLenBytes = uint64(binary.NativeEndian.Uint32(attr.Value))
+		keyLenBytes = uint64(binary.NativeEndian.Uint32(value))
 	case 8:
-		keyLenBytes = binary.NativeEndian.Uint64(attr.Value)
+		keyLenBytes = binary.NativeEndian.Uint64(value)
 	default:
-		return "", fmt.Errorf("unexpected CKA_VALUE_LEN size %d", len(attr.Value))
+		return "", fmt.Errorf("unexpected CKA_VALUE_LEN size %d", len(value))
 	}
 	switch keyLenBytes {
 	case 16:
