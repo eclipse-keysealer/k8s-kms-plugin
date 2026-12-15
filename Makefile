@@ -96,7 +96,8 @@ RISCV64_CC_INSTALL_HINT := sudo apt-get install gcc-riscv64-linux-gnu libc6-dev-
 #
 # Both stages write to temp files and NOTICE.md is only replaced once the whole
 # chain has succeeded. Writing into it directly would truncate the committed file
-# the moment either stage fails — and go-licenses does fail, e.g. against Go 1.26
+# the moment either stage fails — and go-licenses does fail in its released form,
+# v1.6.0, when the package graph reaches the standard library's `weak` package
 # (google/go-licenses#128) — leaving an empty NOTICE.md behind the error.
 notices:
 		$(call require,go-licenses,go install github.com/google/go-licenses@latest)
