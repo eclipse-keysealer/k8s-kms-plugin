@@ -2,7 +2,7 @@
 # SPDX-FileCopyrightText: 2026 Contributors to the Eclipse KeySealer project
 # SPDX-License-Identifier: MIT
 
-.PHONY: all lint lint-fix vet gosec govulncheck glossary glossary-check check-doc-links check-site site site-serve site-clean build build-linux-amd64 build-linux-amd64-debug build-linux-arm64 build-linux-arm64-debug build-linux-riscv64 build-linux-riscv64-debug coverage test test-integration test-e2e fuzz doc notices check-notices reuse image image-from-source release release-local-test get-ldflags check-version clean
+.PHONY: all lint lint-fix vet gosec govulncheck glossary glossary-check check-doc-links check-site site site-serve site-clean build build-linux-amd64 build-linux-amd64-debug build-linux-arm64 build-linux-arm64-debug build-linux-riscv64 build-linux-riscv64-debug coverage test test-integration test-e2e fuzz doc notices check-notices reuse check-copyright image image-from-source release release-local-test get-ldflags check-version clean
 
 all: build-linux-amd64 build-linux-arm64 build-linux-riscv64
 
@@ -117,11 +117,16 @@ notices:
 # comment header (go.sum, .go-version, the diagram exports, the Hugo site) are
 # declared in REUSE.toml.
 #
+# `scripts/check-copyright.sh` is the other half: `reuse lint` is satisfied by any
+# holder, so it cannot see a notice that drifted to "©", lost its tag form, or says
+# "maintainers" where the project says "Contributors". The script closes the holder
+# set and requires the Eclipse KeySealer holder on every file that can carry one.
+#
 # Install the linter:
 #   pipx install reuse
 REUSE ?= reuse
 
-reuse:
+reuse: check-copyright
 	$(call require,$(REUSE),pipx install reuse)
 	@cmp -s LICENSE LICENSES/MIT.txt || { \
 	    echo "LICENSES/MIT.txt has drifted from LICENSE."; \
@@ -130,6 +135,9 @@ reuse:
 	    exit 1; \
 	}
 	$(REUSE) lint
+
+check-copyright:
+	./scripts/check-copyright.sh
 
 # NOTICE.md drift, without go-licenses: the released tool (v1.6.0, what `@latest`
 # installs) fails when the package graph reaches the standard library's `weak`
