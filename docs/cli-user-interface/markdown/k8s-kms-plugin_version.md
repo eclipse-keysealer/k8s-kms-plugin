@@ -4,11 +4,6 @@ description: "Print version, build and git metadata"
 weight: 100
 generator: "k8s-kms-plugin docs -f markdown"
 ---
-<!--
-SPDX-FileCopyrightText: 2026 Thales Group and the k8s-kms-plugin Contributors
-SPDX-FileCopyrightText: 2026 Contributors to the Eclipse KeySealer project
-SPDX-License-Identifier: MIT
--->
 
 ## k8s-kms-plugin version
 
