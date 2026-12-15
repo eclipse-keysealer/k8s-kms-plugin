@@ -41,14 +41,15 @@ exempt='.go-version
 go.sum
 website/go.sum
 go-licenses.tpl
-docs/cli-user-interface/txt/cli-env-var-table.txt
 LICENSE
 LICENSES/MIT.txt'
 
-# Directories declared wholesale in REUSE.toml.
+# Directories declared wholesale in REUSE.toml, or generated into it.
 exempt_dirs='website/
 docs/images/
-docs/puml-diagrams/'
+docs/puml-diagrams/
+docs/cli-user-interface/markdown/
+docs/cli-user-interface/txt/'
 
 allowed=$(mktemp)
 trap 'rm -f "$allowed"' EXIT
