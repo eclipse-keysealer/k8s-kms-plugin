@@ -3,11 +3,6 @@ title: "Glossary"
 weight: 95
 layout: glossary
 ---
-<!--
-SPDX-FileCopyrightText: 2026 Thales Group and the k8s-kms-plugin Contributors
-SPDX-FileCopyrightText: 2026 Contributors to the Eclipse KeySealer project
-SPDX-License-Identifier: MIT
--->
 
 <!-- GENERATED FILE — DO NOT EDIT.
      Source: docs/termbase.yaml. Regenerate with `make glossary`.
