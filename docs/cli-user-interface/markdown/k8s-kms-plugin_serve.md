@@ -80,7 +80,7 @@ k8s-kms-plugin serve [flags]
 
 ```
       --algorithm-family algorithmFamily   Mechanism the KEK is used with. One of: aes-gcm, aes-cbc, rsa-oaep (deprecated, not post-quantum safe), ml-kem. Key size and ML-KEM parameter set are read from the key on the token, not configured here. (default aes-gcm)
-  -h, --help                               help for serve
+  -h, --help[=true|false]                  help for serve
       --p11-hmac-id string                 CKA_ID of the HMAC key authenticating the ciphertext, hex. aes-cbc only. Mutually exclusive with --p11-hmac-label.
       --p11-hmac-label string              CKA_LABEL of the HMAC key authenticating the ciphertext. aes-cbc only. Mutually exclusive with --p11-hmac-id. The key must also carry a CKA_ID on the token.
       --p11-key-id string                  CKA_ID of the KEK, hex. Mutually exclusive with --p11-key-label, one of the two required. This is the ID Kubernetes stores in etcd alongside the data.
@@ -96,10 +96,10 @@ k8s-kms-plugin serve [flags]
 ### Options inherited from parent commands
 
 ```
-      --config string       Path to a YAML, TOML or JSON configuration file. Without it, k8s-kms-plugin.conf.{yaml,yml,json,toml} is looked up in $HOME and $HOME/.config/k8s-kms-plugin/; /etc is never searched.
-      --debug               Shorthand for --log-level=debug. Mutually exclusive with --log-level.
-      --log-format string   Log output format. One of: text (coloured, for a terminal), json (for a log collector). Logs always go to stderr. (default "text")
-      --log-level string    Verbosity. One of: trace, debug, info, warn, error, quiet. "quiet" silences logging entirely. Mutually exclusive with --debug. (default "info")
+      --config string        Path to a YAML, TOML or JSON configuration file. Without it, k8s-kms-plugin.conf.{yaml,yml,json,toml} is looked up in $HOME and $HOME/.config/k8s-kms-plugin/; /etc is never searched.
+      --debug[=true|false]   Shorthand for --log-level=debug. Mutually exclusive with --log-level.
+      --log-format string    Log output format. One of: text (coloured, for a terminal), json (for a log collector). Logs always go to stderr. (default "text")
+      --log-level string     Verbosity. One of: trace, debug, info, warn, error, quiet. "quiet" silences logging entirely. Mutually exclusive with --debug. (default "info")
 ```
 
 ### SEE ALSO

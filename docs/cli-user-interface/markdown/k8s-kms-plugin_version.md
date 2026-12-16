@@ -36,18 +36,18 @@ k8s-kms-plugin version [flags]
 ### Options
 
 ```
-  -h, --help            help for version
-  -o, --output string   Machine-readable output format. One of: yaml, json. Omit for a single human-readable line.
-  -P, --pretty          Indent the JSON output. Set to false for a one-line string. (default true)
+  -h, --help[=true|false]     help for version
+  -o, --output string         Machine-readable output format. One of: yaml, json. Omit for a single human-readable line.
+  -P, --pretty[=true|false]   Indent the JSON output. Set to false for a one-line string. (default true)
 ```
 
 ### Options inherited from parent commands
 
 ```
-      --config string       Path to a YAML, TOML or JSON configuration file. Without it, k8s-kms-plugin.conf.{yaml,yml,json,toml} is looked up in $HOME and $HOME/.config/k8s-kms-plugin/; /etc is never searched.
-      --debug               Shorthand for --log-level=debug. Mutually exclusive with --log-level.
-      --log-format string   Log output format. One of: text (coloured, for a terminal), json (for a log collector). Logs always go to stderr. (default "text")
-      --log-level string    Verbosity. One of: trace, debug, info, warn, error, quiet. "quiet" silences logging entirely. Mutually exclusive with --debug. (default "info")
+      --config string        Path to a YAML, TOML or JSON configuration file. Without it, k8s-kms-plugin.conf.{yaml,yml,json,toml} is looked up in $HOME and $HOME/.config/k8s-kms-plugin/; /etc is never searched.
+      --debug[=true|false]   Shorthand for --log-level=debug. Mutually exclusive with --log-level.
+      --log-format string    Log output format. One of: text (coloured, for a terminal), json (for a log collector). Logs always go to stderr. (default "text")
+      --log-level string     Verbosity. One of: trace, debug, info, warn, error, quiet. "quiet" silences logging entirely. Mutually exclusive with --debug. (default "info")
 ```
 
 ### SEE ALSO
