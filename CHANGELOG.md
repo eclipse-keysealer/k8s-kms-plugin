@@ -197,6 +197,18 @@ others were verified to be false positives and left alone.
   older build as the newer one. `v1.0.0-rc.12` is the newest gose release. See the
   `v1.0.0-rc11` entry below for the origin of the two schemes.
 
+- **The KeyPont stack moves to its stable releases, now that `gose` v1.0.0 is tagged:**
+  `github.com/eclipse-keypont/gose` v1.0.0-rc.12 → **v1.0.0** (first stable),
+  `github.com/eclipse-keypont/crypto11/v2` v2.0.3 → **v2.0.4** and
+  `github.com/eclipse-keypont/pkcs11-go` v1.6.2 → **v1.6.3**. crypto11 v2.0.4 raises its own
+  pkcs11-go floor to v1.6.3, so naming all three keeps the stack on one binding. pkcs11-go
+  v1.6.3 fixes the loader reading a function list as a `CK_FUNCTION_LIST_3_2` whenever a module
+  reported 3.2 *or later* — a module whose default interface was 3.3 or 4.0 had every call sent
+  through a layout nothing guarantees starts with the 3.2 one. No public API changed in any of
+  the three, so the plugin code is untouched; `NOTICE.md` is regenerated against the new tags.
+  This is a published-tags-only bump — no pseudo-version appears in `go.mod` — and it lands
+  after the dependency-group refresh above.
+
   **`pflag v1.1.0` renders boolean flags differently in help**: `--debug[=true|false]` and
   `-h, --help[=true|false]` instead of the bare flag name (`spf13/pflag#453`). Nothing about
   parsing changed — `--debug` and `--debug=true` are still both accepted — but the terminal
