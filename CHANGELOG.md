@@ -135,6 +135,8 @@ others were verified to be false positives and left alone.
   `--socket` of its parent `serve` command. Passing any of them now fails with "unknown flag"
   instead of silently doing nothing. They are also dropped from `configs/config.example.yaml`.
 
+- **Four obsolete helpers under scripts/ are gone.** build.sh duplicated the Makefile build and debug targets and the docs/development.md branch recipe; start.sh hand-ran softhsm2-util before a serve that tools/create-dev-token and the token-bootstrapping test suites now cover; testdata/encryption-config.yaml was a KMS v1-era sample superseded by deployments/k8s/encryption-conf-kmsv2-unix-socket.yaml; cvclient-plugin-injector baked a proprietary client the Containerfile now bind-mounts at runtime.
+
 ### Changed
 
 - **The Go dependency graph is refreshed to the current release of every module that has one.**
