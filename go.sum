@@ -6,10 +6,10 @@ github.com/cpuguy83/go-md2man/v2 v2.0.7/go.mod h1:oOW0eioCTA6cOiMLiUPZOpcVxMig6N
 github.com/creack/pty v1.1.9/go.mod h1:oKZEueFk5CKHvIhNR5MUki03XCEU+Q6VDXinZuGJ33E=
 github.com/creack/pty v1.1.24 h1:bJrF4RRfyJnbTJqzRLHzcGaZK1NeM5kTC9jGgovnR1s=
 github.com/creack/pty v1.1.24/go.mod h1:08sCNb52WyoAwi2QDyzUCTgcvVFhUzewun7wtTfvcwE=
-github.com/eclipse-keypont/crypto11/v2 v2.0.3 h1:qebJn0P6ge05rlPtX/vUPyTrkCK/vFErcVr4ICzPMBE=
-github.com/eclipse-keypont/crypto11/v2 v2.0.3/go.mod h1:C9HFgdcyIT78NlXRVqHUcNkXadZvbpH6FF959BUa/ZU=
-github.com/eclipse-keypont/gose v1.0.0-rc.12 h1:0mDqOGWkqzVZhPqcZWI7yxMdeyqVuXhjt4PVY1WsUw4=
-github.com/eclipse-keypont/gose v1.0.0-rc.12/go.mod h1:G14mg6IWH7aYOCSF9cFv51v1QWy3tgBSnflt3YbObqc=
+github.com/eclipse-keypont/crypto11/v2 v2.0.4 h1:KiGqzM+kyQRUg3AmoJiUrLFp0bzDV4jFLptwUTEEt9A=
+github.com/eclipse-keypont/crypto11/v2 v2.0.4/go.mod h1:jFSnsWcMwahiBGsZ0xujVZpbApCUg1rEElFLmtsOHJg=
+github.com/eclipse-keypont/gose v1.0.0-rc9 h1:uXvoAgjmnxm12YqK43/jMyhtWvi6f4Ov25+74hC4LtU=
+github.com/eclipse-keypont/gose v1.0.0-rc9/go.mod h1:k6FEpVZI6jj8y41ISfutiwnv2nBD+j/50VcrLymOWK0=
 github.com/eclipse-keypont/pkcs11-go v1.6.2 h1:hcKZoxBOt81R+bObcp5cC/VJFmkJI8DAFwpyGw6gthc=
 github.com/eclipse-keypont/pkcs11-go v1.6.2/go.mod h1:Uc0UMnnUVnZlO0tdk2vk7z0paM18Q/CTR4DyrLMJg/k=
 github.com/go-viper/mapstructure/v2 v2.5.0 h1:vM5IJoUAy3d7zRSVtIwQgBj7BiWtMPfmPEgAXnvj1Ro=
