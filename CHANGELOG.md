@@ -169,6 +169,50 @@ others were verified to be false positives and left alone.
 
 ### Changed
 
+- **The Go dependency graph is refreshed to the current release of every module that has one.**
+  `github.com/jedib0t/go-pretty/v6` v6.8.3 → v6.9.6, `github.com/knadh/koanf/v2` v2.3.8 →
+  v2.4.1, `github.com/spf13/pflag` v1.0.10 → v1.1.0, `golang.org/x/term` v0.48.0 → v0.49.0
+  (bringing `golang.org/x/sys` v0.50.0 → v0.51.0), `google.golang.org/grpc` v1.84.0 → v1.86.0
+  and `k8s.io/kms` v0.37.1 → v0.38.0, with the indirect `golang.org/x/net` v0.64.0 → v0.65.0,
+  `golang.org/x/text` v0.44.0 → v0.45.0, `github.com/mattn/go-runewidth` v0.0.31 → v0.0.33 and
+  `google.golang.org/genproto/googleapis/rpc` refreshed alongside them. `crypto11/v2` v2.0.3,
+  `pkcs11-go` v1.6.2, `gose` v1.0.0-rc.12, Cobra v1.10.2 and every other module in `go.mod`
+  were already at their newest tag, so the request for this bump is satisfied by those.
+
+  Two of them carry security fixes. grpc v1.85.1 releases a stream context and its deadline
+  timer when an `InTapHandle` rejects an RPC, and v1.86.0 applies stream-level flow control to
+  RPCs served through the experimental `grpc.Server.ServeHTTP`, so request data is no longer
+  buffered without bound when the handler reads slowly. `k8s.io/kms` v0.37.2–v0.37.4 raised its
+  `golang.org/x/net`/`golang.org/x/text` floors for the IDNA CVEs, and v0.38.0 is the next
+  Kubernetes minor line; the only difference in `apis/v2` is the `protoc-gen-go` version stamp,
+  so no API this plugin calls changed. `go build ./...`, `go vet ./...`, the unit suite,
+  `golangci-lint`, `govulncheck` (no vulnerabilities found) and the SoftHSMv3 integration and
+  e2e suites, including the AES-CBC HMAC and ML-KEM paths, all pass.
+
+  **`gose` stays at `v1.0.0-rc.12`, and that is the whole point of doing this by hand.** A
+  grouped "bump everything" PR moves it to `v1.0.0-rc9` and calls it an upgrade, because
+  `rc9` and `rc.12` are not the same identifier scheme: the undotted tag is a single
+  alphanumeric identifier that compares **above** `rc.12` (and above `rc10` and `rc11` too),
+  so every tool that orders by SemVer — `go get -u`, Dependabot, a `go.mod` sort — reads the
+  older build as the newer one. `v1.0.0-rc.12` is the newest gose release. See the
+  `v1.0.0-rc11` entry below for the origin of the two schemes.
+
+  **`pflag v1.1.0` renders boolean flags differently in help**: `--debug[=true|false]` and
+  `-h, --help[=true|false]` instead of the bare flag name (`spf13/pflag#453`). Nothing about
+  parsing changed — `--debug` and `--debug=true` are still both accepted — but the terminal
+  help and every generated page under `docs/cli-user-interface/markdown/` show the new
+  spelling, so the regenerated reference is part of this change rather than drift.
+
+- **`NOTICE.md` regenerated against the graph above.** `github.com/rivo/uniseg` v0.4.7 arrives
+  indirectly through go-pretty v6.9.6, and the version URLs move with the individual bumps.
+  Kept as its own change because it is produced by a tool rather than by the bump: `make
+  notices` needs `go-licenses` **v2** (`github.com/google/go-licenses/v2@latest`). v1.6.0 —
+  the newest v1 release — fails outright on this toolchain, reporting "Package … does not have
+  module info" for every standard-library package (`google/go-licenses#128`), so the target has
+  been unusable since the Go 1.26 stdlib layout regardless of any dependency change. Updating
+  the `$(call require,…)` hint in the `notices` target to the v2 module path is left as separate
+  work.
+
 - **`gose v1.0.0-rc11 → v1.0.0-rc.12`.** That release moves gose to `crypto11/v2 v2.0.3`
   and `pkcs11-go v1.6.2`, the versions this branch names directly, so the declared graph
   matches what the build resolves instead of a gose still asking for the previous stack.

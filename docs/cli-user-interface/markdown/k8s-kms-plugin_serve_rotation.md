@@ -72,7 +72,7 @@ k8s-kms-plugin serve rotation [flags]
 ### Options
 
 ```
-  -h, --help                                   help for rotation
+  -h, --help[=true|false]                      help for rotation
       --old-algorithm-family algorithmFamily   Mechanism the old KEK was used with. One of: aes-gcm, aes-cbc, rsa-oaep (deprecated, not post-quantum safe), ml-kem. Required: data written under it cannot be read back with the wrong mechanism. (default aes-gcm)
       --old-p11-hmac-id string                 CKA_ID of the old HMAC key, as a hex string. aes-cbc only. Mutually exclusive with --old-p11-hmac-label.
       --old-p11-hmac-label string              CKA_LABEL of the old HMAC key. aes-cbc only. Mutually exclusive with --old-p11-hmac-id.
@@ -90,7 +90,7 @@ k8s-kms-plugin serve rotation [flags]
 ```
       --algorithm-family algorithmFamily   Mechanism the KEK is used with. One of: aes-gcm, aes-cbc, rsa-oaep (deprecated, not post-quantum safe), ml-kem. Key size and ML-KEM parameter set are read from the key on the token, not configured here. (default aes-gcm)
       --config string                      Path to a YAML, TOML or JSON configuration file. Without it, k8s-kms-plugin.conf.{yaml,yml,json,toml} is looked up in $HOME and $HOME/.config/k8s-kms-plugin/; /etc is never searched.
-      --debug                              Shorthand for --log-level=debug. Mutually exclusive with --log-level.
+      --debug[=true|false]                 Shorthand for --log-level=debug. Mutually exclusive with --log-level.
       --log-format string                  Log output format. One of: text (coloured, for a terminal), json (for a log collector). Logs always go to stderr. (default "text")
       --log-level string                   Verbosity. One of: trace, debug, info, warn, error, quiet. "quiet" silences logging entirely. Mutually exclusive with --debug. (default "info")
       --p11-hmac-id string                 CKA_ID of the HMAC key authenticating the ciphertext, hex. aes-cbc only. Mutually exclusive with --p11-hmac-label.

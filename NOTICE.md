@@ -19,7 +19,7 @@ This project uses the following third-party Go modules.
 | `github.com/go-viper/mapstructure/v2`                  | MIT          | [Link](https://github.com/go-viper/mapstructure/blob/v2.5.0/LICENSE)                           |
 | `github.com/google/uuid`                               | BSD-3-Clause | [Link](https://github.com/google/uuid/blob/v1.6.0/LICENSE)                                     |
 | `github.com/hashicorp/go-version`                      | MPL-2.0      | [Link](https://github.com/hashicorp/go-version/blob/v1.9.0/LICENSE)                            |
-| `github.com/jedib0t/go-pretty/v6`                      | MIT          | [Link](https://github.com/jedib0t/go-pretty/blob/v6.8.3/LICENSE)                               |
+| `github.com/jedib0t/go-pretty/v6`                      | MIT          | [Link](https://github.com/jedib0t/go-pretty/blob/v6.9.6/LICENSE)                               |
 | `github.com/knadh/koanf/maps`                          | MIT          | [Link](https://github.com/knadh/koanf/blob/maps/v0.1.3/maps/LICENSE)                           |
 | `github.com/knadh/koanf/parsers/json`                  | MIT          | [Link](https://github.com/knadh/koanf/blob/parsers/json/v1.0.1/parsers/json/LICENSE)           |
 | `github.com/knadh/koanf/parsers/toml/v2`               | MIT          | [Link](https://github.com/knadh/koanf/blob/parsers/toml/v2.2.2/parsers/toml/LICENSE)           |
@@ -27,25 +27,26 @@ This project uses the following third-party Go modules.
 | `github.com/knadh/koanf/providers/confmap`             | MIT          | [Link](https://github.com/knadh/koanf/blob/providers/confmap/v1.0.1/providers/confmap/LICENSE) |
 | `github.com/knadh/koanf/providers/env`                 | MIT          | [Link](https://github.com/knadh/koanf/blob/providers/env/v1.1.0/providers/env/LICENSE)         |
 | `github.com/knadh/koanf/providers/posflag`             | MIT          | [Link](https://github.com/knadh/koanf/blob/providers/posflag/v1.0.2/providers/posflag/LICENSE) |
-| `github.com/knadh/koanf/v2`                            | MIT          | [Link](https://github.com/knadh/koanf/blob/v2.3.8/LICENSE)                                     |
+| `github.com/knadh/koanf/v2`                            | MIT          | [Link](https://github.com/knadh/koanf/blob/v2.4.1/LICENSE)                                     |
 | `github.com/lmittmann/tint`                            | MIT          | [Link](https://github.com/lmittmann/tint/blob/v1.2.1/LICENSE)                                  |
-| `github.com/mattn/go-runewidth`                        | MIT          | [Link](https://github.com/mattn/go-runewidth/blob/v0.0.31/LICENSE)                             |
+| `github.com/mattn/go-runewidth`                        | MIT          | [Link](https://github.com/mattn/go-runewidth/blob/v0.0.33/LICENSE)                             |
 | `github.com/mitchellh/copystructure`                   | MIT          | [Link](https://github.com/mitchellh/copystructure/blob/v1.2.0/LICENSE)                         |
 | `github.com/mitchellh/reflectwalk`                     | MIT          | [Link](https://github.com/mitchellh/reflectwalk/blob/v1.0.2/LICENSE)                           |
 | `github.com/pelletier/go-toml/v2`                      | MIT          | [Link](https://github.com/pelletier/go-toml/blob/v2.4.3/LICENSE)                               |
+| `github.com/rivo/uniseg`                               | MIT          | [Link](https://github.com/rivo/uniseg/blob/v0.4.7/LICENSE.txt)                                 |
 | `github.com/russross/blackfriday/v2`                   | BSD-2-Clause | [Link](https://github.com/russross/blackfriday/blob/v2.1.0/LICENSE.txt)                        |
 | `github.com/spf13/cobra`                               | Apache-2.0   | [Link](https://github.com/spf13/cobra/blob/v1.10.2/LICENSE.txt)                                |
-| `github.com/spf13/pflag`                               | BSD-3-Clause | [Link](https://github.com/spf13/pflag/blob/v1.0.10/LICENSE)                                    |
+| `github.com/spf13/pflag`                               | BSD-3-Clause | [Link](https://github.com/spf13/pflag/blob/v1.1.0/LICENSE)                                     |
 | `go.yaml.in/yaml/v3`                                   | MIT          | [Link](https://github.com/yaml/go-yaml/blob/v3.0.6/LICENSE)                                    |
-| `golang.org/x/net`                                     | BSD-3-Clause | [Link](https://cs.opensource.google/go/x/net/+/v0.64.0:LICENSE)                                |
-| `golang.org/x/sys/unix`                                | BSD-3-Clause | [Link](https://cs.opensource.google/go/x/sys/+/v0.50.0:LICENSE)                                |
-| `golang.org/x/term`                                    | BSD-3-Clause | [Link](https://cs.opensource.google/go/x/term/+/v0.48.0:LICENSE)                               |
-| `golang.org/x/text`                                    | BSD-3-Clause | [Link](https://cs.opensource.google/go/x/text/+/v0.44.0:LICENSE)                               |
-| `google.golang.org/genproto/googleapis/rpc/status`     | Apache-2.0   | [Link](https://github.com/googleapis/go-genproto/blob/fad411399dd8/googleapis/rpc/LICENSE)     |
-| `google.golang.org/grpc`                               | Apache-2.0   | [Link](https://github.com/grpc/grpc-go/blob/v1.84.0/LICENSE)                                   |
+| `golang.org/x/net`                                     | BSD-3-Clause | [Link](https://cs.opensource.google/go/x/net/+/v0.65.0:LICENSE)                                |
+| `golang.org/x/sys/unix`                                | BSD-3-Clause | [Link](https://cs.opensource.google/go/x/sys/+/v0.51.0:LICENSE)                                |
+| `golang.org/x/term`                                    | BSD-3-Clause | [Link](https://cs.opensource.google/go/x/term/+/v0.49.0:LICENSE)                               |
+| `golang.org/x/text`                                    | BSD-3-Clause | [Link](https://cs.opensource.google/go/x/text/+/v0.45.0:LICENSE)                               |
+| `google.golang.org/genproto/googleapis/rpc/status`     | Apache-2.0   | [Link](https://github.com/googleapis/go-genproto/blob/5f09e1c32006/googleapis/rpc/LICENSE)     |
+| `google.golang.org/grpc`                               | Apache-2.0   | [Link](https://github.com/grpc/grpc-go/blob/v1.86.0/LICENSE)                                   |
 | `google.golang.org/protobuf`                           | BSD-3-Clause | [Link](https://github.com/protocolbuffers/protobuf-go/blob/v1.36.12/LICENSE)                   |
 | `gopkg.in/yaml.v2`                                     | Apache-2.0   | [Link](https://github.com/go-yaml/yaml/blob/v2.4.0/LICENSE)                                    |
-| `k8s.io/kms/apis/v2`                                   | Apache-2.0   | [Link](https://github.com/kubernetes/kms/blob/v0.37.1/LICENSE)                                 |
+| `k8s.io/kms/apis/v2`                                   | Apache-2.0   | [Link](https://github.com/kubernetes/kms/blob/v0.38.0/LICENSE)                                 |
 
 ## Test-only dependencies
 
