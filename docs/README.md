@@ -95,8 +95,14 @@ flags — they are read from the key on the token at runtime.
 |--------|-------------------------|--------|
 | `aes-gcm` | AES-GCM, 128/192/256-bit | JWE |
 | `aes-cbc` | AES-CBC with HMAC-SHA256 authentication | JWE |
-| `rsa-oaep` | RSA-OAEP (SHA-256), 2048/3072/4096-bit | JWE |
+| `rsa-oaep` ⚠️ **deprecated** | RSA-OAEP (SHA-256), 2048/3072/4096-bit | JWE |
 | `ml-kem` | ML-KEM-512/768/1024 (FIPS 203) + AES-256-GCM | binary envelope **+ a `kem-ciphertext` annotation** |
+
+> [!WARNING]
+> **`rsa-oaep` is deprecated for new keys** — it is not post-quantum safe. Prefer `ml-kem` or
+> `aes-gcm`, and keep `rsa-oaep` only as the old KEK while rotating away from it. Nothing is
+> removed: it still works and still decrypts what it wrote. See
+> [Cryptographic Schemes § `rsa-oaep`](./cryptographic-schemes.md#rsa-oaep).
 
 ML-KEM is the structural exception: a KEM produces two artefacts where JWE has one slot, and the KEM
 ciphertext alone exceeds the KMS v2 1 kB ciphertext limit at 768 and 1024. So the plugin splits them
@@ -198,12 +204,25 @@ cluster into it — each step independent of the next.
   (`overview.png`/`.svg` are exported from `overview.drawio` instead, not from PlantUML)
 - [`images/`](https://github.com/eclipse-keysealer/k8s-kms-plugin/tree/master/docs/images/) — deployment scenarios, key rotation sequences, dependency graphs
 
-Two diagram formats are used on purpose:
+Two *generated* diagram formats are used on purpose:
 
 | Format | Used for | Lives in |
 |---|---|---|
 | **Mermaid** | short overview diagrams, written inline in the Markdown and rendered by GitHub — nothing to regenerate | the `.md` files themselves |
 | **PlantUML** | the detailed KMS v2 sequences (legend, `alt` branches, per-family payloads) | `.puml` sources + committed `.svg` |
+
+One figure is hand-authored SVG rather than an export:
+[`images/k8s-kms-plugin-kind-kms-socket-hops.svg`](./images/k8s-kms-plugin-kind-kms-socket-hops.svg), the
+`k3s`-versus-`KinD` socket nesting on [KinD](./kubernetes-guides/kind-kubernetes.md#why-kind-needs-more-wiring-than-k3s).
+Mermaid lays nested containers out by itself and stacked the two levels into one unreadable row, so this one is edited
+directly — there is no `.drawio` or `.puml` source to round-trip.
+
+It is also the only figure here that switches palette with the theme, and it needs no second file to do it. Its colours
+live in a stylesheet inside the SVG, and the dark ones sit behind `prefers-color-scheme: dark`; for an SVG loaded through
+`<img>` that query resolves against the **embedding element's** used `color-scheme`, not the operating system. Hextra sets
+`color-scheme` on `<html>` when the toggle changes, so the figure follows the site toggle, and GitHub sets it the same way.
+Keep every colour in that stylesheet: a `fill="…"` presentation attribute outranks the light rule but *not* the media
+query, so one stray attribute leaves half the figure in light colours when the page goes dark.
 
 The KMS v2 sequence diagrams are embedded under
 [Deployment Scenarios Examples](./overview.md#deployment-scenarios-examples); the envelope overview

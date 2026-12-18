@@ -47,9 +47,15 @@ k8s-kms-plugin:
 
     ### The KEK itself
     ## algorithm-family possible values: aes-gcm, aes-cbc, rsa-oaep, ml-kem.
+    ## WARNING: rsa-oaep is deprecated for new keys — it is not post-quantum safe. Use ml-kem
+    ## (post-quantum, FIPS 203) or aes-gcm instead, and keep rsa-oaep only as the old KEK when
+    ## rotating away from it. Selecting it still works, and still decrypts existing data; it
+    ## logs a warning at startup. See docs/cryptographic-schemes.md#rsa-oaep
+    ## aes-gcm is the CLI default and works on every provider, which is why it is the value
+    ## shipped here. Switch to ml-kem once the token has an ML-KEM key.
     ## The key size and the ML-KEM parameter set are NOT configured here: they are read
     ## from the key on the token at startup.
-    algorithm-family: "rsa-oaep"
+    algorithm-family: "aes-gcm"
     ## Identify the KEK by CKA_LABEL or by CKA_ID — exactly one of the two is required,
     ## and the key must match the mechanism implied by algorithm-family.
     p11-key-label: "my-key"

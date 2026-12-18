@@ -40,7 +40,7 @@ fail — the plugin derives the key size at runtime from the HSM key — they ha
 It reflects the plugin version this documentation was built from — stated in the navbar and the
 footer of every page on the documentation site — so there is no per-row version to keep in step here.
 
-| Device                                                                                             | HSM or TPM   | Form factor  | AES GCM             | AES CBC HMAC        | RSA OAEP                     | ML-KEM                       | Comment                                                                    | Docs Details                            |
+| Device                                                                                             | HSM or TPM   | Form factor  | AES GCM             | AES CBC HMAC        | RSA OAEP ⚠️                  | ML-KEM                       | Comment                                                                    | Docs Details                            |
 |----------------------------------------------------------------------------------------------------|--------------|--------------|---------------------|---------------------|------------------------------|------------------------------|----------------------------------------------------------------------------|-----------------------------------------|
 | [`SoftHSMv3` (`pqctoday-hsm`)](https://github.com/pqctoday-org/pqctoday-hsm)                       | HSM PKCS #11 | Software     | ✅ 256-bit          | ✅ 256-bit          | ✅ 2048, 3072, 4096          | ✅ 512, 768, 1024            | Recommended for dev & integration testing; supports all algorithm families | [Link](./softhsm-v3.md)            |
 | [`SoftHSMv2`](https://github.com/softhsm/SoftHSMv2)                                                | HSM PKCS #11 | Software     | ❔Not Tested        | ❔Not Tested        | ❔Not Tested                 | 🚫not supported              | Legacy reference; ML-KEM requires SoftHSMv3                                | [Link](./softhsm-v2.md)            |
@@ -50,6 +50,13 @@ footer of every page on the documentation site — so there is no per-row versio
 
 > **Units**: AES sizes are key lengths in bits; RSA sizes are modulus lengths in bits; ML-KEM values are FIPS 203
 > parameter sets (ML-KEM-512 / 768 / 1024).
+
+> [!WARNING]
+> **`rsa-oaep` is deprecated for new keys** — it is not post-quantum safe. Where a device above was
+> only exercised with RSA at the time of writing, its guide documents the RSA-OAEP path because that
+> is what was tested, not because it is the one to pick; those commands still work and nothing has
+> been removed. Prefer `ml-kem` or `aes-gcm` wherever the device supports either. See the
+> [migration procedure](../cryptographic-schemes.md#rsa-oaep).
 
 ## Choosing keys on the token
 

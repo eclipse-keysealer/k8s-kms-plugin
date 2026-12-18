@@ -7,6 +7,13 @@ This guide describes how to set up a Thales eToken Fusion with `k8s-kms-plugin` 
 
 ![](https://cpl.thalesgroup.com/sites/default/files/content/access-management/images/product-images/USB-CFusion-tokens.webp)
 
+> [!WARNING]
+> **`rsa-oaep` is deprecated for new keys.** The commands below use it because, at the time of
+> writing, this token had only been tested with RSA at 2048 bits — that is a statement about what
+> was exercised, not a recommendation. They still work and nothing has been removed. For a new
+> deployment, prefer `ml-kem` or `aes-gcm` if the device offers either, and see the
+> [migration procedure](../cryptographic-schemes.md#rsa-oaep) for moving off RSA-OAEP.
+
 > [!NOTE]
 > Work in progress
 

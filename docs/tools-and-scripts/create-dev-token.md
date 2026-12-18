@@ -153,6 +153,11 @@ k8s-kms-plugin serve \
 
 ### RSA-OAEP
 
+> [!WARNING]
+> **Deprecated for new keys** — RSA-OAEP is not post-quantum safe. The key stays in the dev token
+> because the family is still supported and still has to be testable; for a new deployment use
+> ML-KEM or AES-GCM. See [Cryptographic Schemes § `rsa-oaep`](../cryptographic-schemes.md#rsa-oaep).
+
 ```bash {hl_lines=[6,7]}
 k8s-kms-plugin serve \
   --socket /run/user/$(id -u)/k8s-kms-plugin-dev.sock \
@@ -193,7 +198,8 @@ cd scripts/grpcurl
 
 The dev token contains all keys needed to exercise a full rotation scenario
 without any extra setup. The example below rotates from **AES-CBC** (old KEK)
-to **RSA-OAEP** (new active KEK).
+to **ML-KEM** (new active KEK) — the direction the RSA-OAEP deprecation asks
+for, and the one worth rehearsing before doing it on a real token.
 
 **Step 1** — start the plugin with the **old** KEK and capture an `EncryptResponse`:
 
@@ -220,7 +226,7 @@ VERBOSE=true ./grpcurl-roundtrip-test.sh "hello rotation" \
 Copy the command block printed under `⬇️ Run key rotation test with the old KEK data from this run`.
 
 **Step 2** — stop the plugin from Step 1, then start `serve rotation` with the
-**new (ACTIVE)** RSA-OAEP KEK and the old AES-CBC KEK as decryption fallback. The highlighted lines
+**new (ACTIVE)** ML-KEM KEK and the old AES-CBC KEK as decryption fallback. The highlighted lines
 are the `rotation` subcommand and its `--old-*` flags — everything above them is the ordinary
 `serve` command from the previous section:
 
@@ -230,8 +236,8 @@ k8s-kms-plugin serve \
   --p11-lib        /path/to/libsofthsmv3.so \
   --p11-label      k8s-kms-plugin-dev \
   --p11-pin        1234 \
-  --p11-key-label  dev-rsa-2048-oaep \
-  --algorithm-family rsa-oaep \
+  --p11-key-label  dev-ml-kem-768 \
+  --algorithm-family ml-kem \
   rotation \
     --old-p11-lib        /path/to/libsofthsmv3.so \
     --old-p11-label      k8s-kms-plugin-dev \

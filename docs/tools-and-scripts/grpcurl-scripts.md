@@ -250,9 +250,8 @@ k8s-kms-plugin serve \
   --p11-lib /usr/lib/x86_64-linux-gnu/libtpm2_pkcs11.so.1 \
   --p11-label mylabel \
   --p11-pin mypin \
-  --p11-key-id 64636138353931326363356537313264 \
-  --p11-hmac-id 30663536623936326235663530363234 \
-  --algorithm-family aes-cbc
+  --p11-key-label rsa0 \
+  --algorithm-family rsa-oaep
 ```
 
 ```bash
@@ -273,16 +272,22 @@ k8s-kms-plugin serve \
   --p11-lib /usr/lib/x86_64-linux-gnu/libtpm2_pkcs11.so.1 \
   --p11-label mylabel \
   --p11-pin mypin \
-  --p11-key-label rsa0 \
-  --algorithm-family rsa-oaep \
+  --p11-key-label aes0 \
+  --p11-hmac-label hmackey0 \
+  --algorithm-family aes-cbc \
   rotation \
     --old-p11-lib /usr/lib/x86_64-linux-gnu/libtpm2_pkcs11.so.1 \
     --old-p11-label mylabel \
     --old-p11-pin mypin \
-    --old-p11-key-id 64636138353931326363356537313264 \
-    --old-p11-hmac-id 30663536623936326235663530363234 \
-    --old-algorithm-family aes-cbc
+    --old-p11-key-label rsa0 \
+    --old-algorithm-family rsa-oaep
 ```
+
+The rotation runs **away from** RSA-OAEP — old KEK RSA-OAEP, new active KEK AES-CBC — because that
+is the migration the [RSA-OAEP deprecation](../cryptographic-schemes.md#rsa-oaep) asks for, and both
+mechanisms are ones a TPM 2.0 provides. Where the token supports `ml-kem` (SoftHSMv3, for instance),
+use it as the new active family instead; the flags are the same, with `--algorithm-family ml-kem` and
+an ML-KEM key label.
 
 **Step 3** — Paste and run the command copied from step 1:
 

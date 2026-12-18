@@ -59,26 +59,26 @@ remain visible.
 ### How a release names its files
 
 Every command below uses the real asset names from
-[`v1.0.0-rc5`](https://github.com/eclipse-keysealer/k8s-kms-plugin/releases/tag/v1.0.0-rc5), the
+[`v1.0.0-rc.7`](https://github.com/eclipse-keysealer/k8s-kms-plugin/releases/tag/v1.0.0-rc.7), the
 latest release. Substitute your own tag — but read the version column first, because **each packaging
 format spells a pre-release differently**, and the difference is not cosmetic: it is what the file is
 actually called.
 
-| Format | `1.0.0-rc5` becomes | Example asset (`x86_64` / `amd64`) |
+| Format | `1.0.0-rc.7` becomes | Example asset (`x86_64` / `amd64`) |
 |--------|---------------------|------------------------------------|
-| binary and archives | `1.0.0-rc5` | `k8s-kms-plugin_linux_amd64_1.0.0-rc5` plus `.tar.gz` / `.zip` |
-| `apk` | `1.0.0_rc5` | `k8s-kms-plugin_1.0.0_rc5_x86_64.apk` |
-| `archlinux` | `1.0.0rc5` | `k8s-kms-plugin-1.0.0rc5-1-x86_64.pkg.tar.zst` |
-| `deb` | `1.0.0.rc5` | `k8s-kms-plugin_1.0.0.rc5_amd64.deb` |
-| `rpm` | `1.0.0.rc5` | `k8s-kms-plugin-1.0.0.rc5-1.x86_64.rpm` |
+| binary and archives | `1.0.0-rc.7` | `k8s-kms-plugin_linux_amd64_1.0.0-rc.7` plus `.tar.gz` / `.zip` |
+| `apk` | `1.0.0_rc.7` | `k8s-kms-plugin_1.0.0_rc.7_x86_64.apk` |
+| `archlinux` | `1.0.0rc.7` | `k8s-kms-plugin-1.0.0rc.7-1-x86_64.pkg.tar.zst` |
+| `deb` | `1.0.0.rc.7` | `k8s-kms-plugin_1.0.0.rc.7_amd64.deb` |
+| `rpm` | `1.0.0.rc.7` | `k8s-kms-plugin-1.0.0.rc.7-1.x86_64.rpm` |
 
 > [!NOTE]
-> `deb` and `rpm` conventionally write a pre-release with a tilde (`1.0.0~rc5`), which sorts it below
+> `deb` and `rpm` conventionally write a pre-release with a tilde (`1.0.0~rc.7`), which sorts it below
 > the final release. GitHub does not allow `~` in an asset name and silently rewrites it, so
 > [`.goreleaser.yml`](https://github.com/eclipse-keysealer/k8s-kms-plugin/blob/master/.goreleaser.yml)
 > replaces it with `.` deliberately — otherwise the published filename would no longer match the name
 > recorded in `k8s-kms-plugin_checksums.txt` and in the SLSA provenance. The version *inside* the
-> package is still `1.0.0~rc5`.
+> package is still `1.0.0~rc.7`.
 
 `arm64`/`aarch64` and `riscv64` builds are published for every format except `archlinux`, which ships
 `x86_64` and `aarch64` only.
@@ -94,7 +94,7 @@ Until the packages are available on official repos and signed, you can install t
 Example on Wolfi OS:
 
 ```bash
-apk add --allow-untrusted ./k8s-kms-plugin_1.0.0_rc5_x86_64.apk
+apk add --allow-untrusted ./k8s-kms-plugin_1.0.0_rc.7_x86_64.apk
 ```
 
 ### `archlinux` packages
@@ -104,19 +104,19 @@ See https://wiki.archlinux.org/title/Pacman#Additional_commands
 Command should look like this:
 
 ```bash
-pacman -U ./k8s-kms-plugin-1.0.0rc5-1-x86_64.pkg.tar.zst
+pacman -U ./k8s-kms-plugin-1.0.0rc.7-1-x86_64.pkg.tar.zst
 ```
 
 ### `deb` debian packages
 
 ```bash
-sudo dpkg -i ./k8s-kms-plugin_1.0.0.rc5_amd64.deb
+sudo dpkg -i ./k8s-kms-plugin_1.0.0.rc.7_amd64.deb
 ```
 
 ### `rpm` RPM packages
 
 ```bash
-dnf install ./k8s-kms-plugin-1.0.0.rc5-1.x86_64.rpm
+dnf install ./k8s-kms-plugin-1.0.0.rc.7-1.x86_64.rpm
 ```
 
 ### Snapshot builds are a different story
@@ -186,7 +186,7 @@ go install github.com/slsa-framework/slsa-verifier/v2/cli/slsa-verifier@v2.7.1
 Download the artefact together with its `-keyless.bundle.json`, then check the signature:
 
 ```bash
-TAG=v1.0.0-rc5
+TAG=v1.0.0-rc.7
 VERSION=${TAG#v}                              # goreleaser strips the leading "v"
 FILE=k8s-kms-plugin_linux_amd64_${VERSION}
 
@@ -222,7 +222,7 @@ If you already have a Go toolchain, `go install` fetches, builds and installs th
 `make`, no release artefact to download:
 
 ```bash
-go install github.com/eclipse-keysealer/k8s-kms-plugin/cmd/k8s-kms-plugin@v1.0.0-rc3
+go install github.com/eclipse-keysealer/k8s-kms-plugin/cmd/k8s-kms-plugin@v1.0.0-rc.7
 ```
 
 The binary is installed into `$(go env GOBIN)`, or `$(go env GOPATH)/bin` when `GOBIN` is unset. Make sure that directory
@@ -279,9 +279,9 @@ use `go version -m` to identify a binary:
 
 ```bash
 $ go version -m $(go env GOPATH)/bin/k8s-kms-plugin | head -3
-/home/user/go/bin/k8s-kms-plugin: go1.27.3
+/home/user/go/bin/k8s-kms-plugin: go1.27.5
         path    github.com/eclipse-keysealer/k8s-kms-plugin/cmd/k8s-kms-plugin
-        mod     github.com/eclipse-keysealer/k8s-kms-plugin      v1.0.0-rc3
+        mod     github.com/eclipse-keysealer/k8s-kms-plugin      v1.0.0-rc.7
 ```
 
 If you need `k8s-kms-plugin version` to report the real version, build with `make` instead (see
@@ -312,7 +312,7 @@ The build was tested with the following tool versions:
 
 | Tool | Version tested                    | Check with       |
 |------|-----------------------------------|------------------|
-| Go   | `go1.27.3 linux/amd64`            | `go version`     |
+| Go   | `go1.27.5 linux/amd64`            | `go version`     |
 | Make | `GNU Make 4.4.1`                  | `make --version` |
 | Git  | `git version 2.55.0`              | `git version`    |
 | GCC  | native `gcc` (for `CGO_ENABLED=1`) | `gcc --version`  |
@@ -472,7 +472,7 @@ Equivalent manual invocation, e.g. to package a specific `goreleaser` artifact:
 
 ```bash
 podman build -f Containerfile \
-  --build-arg BINARY=dist/k8s-kms-plugin_linux_amd64_1.0.0-rc5 \
+  --build-arg BINARY=dist/k8s-kms-plugin_linux_amd64_1.0.0-rc.7 \
   -t k8s-kms-plugin:v1.0.0 .
 ```
 

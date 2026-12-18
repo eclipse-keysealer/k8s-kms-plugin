@@ -1,0 +1,143 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 428" width="800" height="428" role="img" aria-labelledby="fig-title fig-desc" font-family="Inter, ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif">
+  <title id="fig-title">How kube-apiserver reaches the k8s-kms-plugin unix socket under k3s and KinD</title>
+  <desc id="fig-desc">Under k3s the plugin and kube-apiserver both run on the host, so the plugin socket is one path away from the process that dials it. Under KinD the plugin runs on the host and the API server runs in a static pod inside a node container, so the socket directory is mounted twice: once by KinD extraMounts into the node container, once by kubeadm apiServer.extraVolumes into the static pod. The EncryptionConfiguration endpoint must therefore name the in-container path.</desc>
+
+  <defs>
+    <!--
+      One palette, two colour schemes.
+
+      The dark rules below key off prefers-color-scheme, which for an SVG loaded through <img>
+      resolves against the *embedding element's* used colour scheme - not the operating system.
+      That is what makes this figure follow the site's theme toggle: Hextra sets
+      document.documentElement.style.colorScheme to light or dark, and the image inherits it.
+      GitHub sets color-scheme on <html> the same way, so the README rendering follows too.
+
+      Every colour therefore lives in this stylesheet, never in a presentation attribute:
+      a fill="…" attribute beats the light rule but not a media query, which would leave dark
+      mode half-applied.
+    -->
+    <style>
+      .panel      { fill: #ffffff; stroke: #e2e8f0; }
+      .level      { fill: #f8fafc; stroke: #e2e8f0; }
+      .node       { fill: #ffffff; stroke: #cbd5e1; }
+      .kube       { fill: #eff6ff; stroke: #bfdbfe; }
+      .mount      { fill: #ffffff; stroke: #a5b4fc; stroke-dasharray: 4 3; }
+      .edge       { stroke-width: 1.2; }
+
+      .h1         { font-size: 16px; font-weight: 700; fill: #0f172a; }
+      .sub        { font-size: 11.5px; fill: #64748b; }
+      .level-l    { font-size: 9.5px; font-weight: 600; letter-spacing: .11em; text-transform: uppercase; fill: #94a3b8; }
+      .name       { font-size: 13px; font-weight: 600; fill: #0f172a; }
+      .kube-n     { font-size: 13px; font-weight: 700; fill: #1e3a8a; }
+      .kube-s     { font-size: 11px; fill: #2563eb; }
+      .mono       { font-family: ui-monospace, 'SFMono-Regular', 'DejaVu Sans Mono', Menlo, Consolas, monospace; font-size: 12px; fill: #334155; }
+      .hop        { font-size: 11px; font-weight: 600; fill: #4338ca; }
+      .strong     { font-size: 11px; font-weight: 600; fill: #334155; }
+      .note       { font-size: 11px; fill: #64748b; }
+      .badge-1    { fill: #eef2ff; }
+      .badge-2    { fill: #fef3c7; }
+      .badge-1t   { font-size: 10.5px; font-weight: 700; letter-spacing: .04em; fill: #4338ca; }
+      .badge-2t   { font-size: 10.5px; font-weight: 700; letter-spacing: .04em; fill: #92400e; }
+
+      .arrow      { stroke: #94a3b8; stroke-width: 1.6; fill: none; }
+      .arrow.h    { stroke: #6366f1; }
+      .head       { fill: #94a3b8; }
+      .head-h     { fill: #6366f1; }
+
+      @media (prefers-color-scheme: dark) {
+        .panel      { fill: #0f172a; stroke: #263449; }
+        .level      { fill: #16203a; stroke: #2b3a52; }
+        .node       { fill: #1c2740; stroke: #3a4a66; }
+        .kube       { fill: #0e2038; stroke: #1e3a5f; }
+        .mount      { fill: #131c2e; stroke: #818cf8; }
+
+        .h1         { fill: #f1f5f9; }
+        .sub        { fill: #94a3b8; }
+        .level-l    { fill: #64748b; }
+        .name       { fill: #e2e8f0; }
+        .kube-n     { fill: #bfdbfe; }
+        .kube-s     { fill: #60a5fa; }
+        .mono       { fill: #cbd5e1; }
+        .hop        { fill: #a5b4fc; }
+        .strong     { fill: #cbd5e1; }
+        .note       { fill: #94a3b8; }
+        .badge-1    { fill: #312e81; }
+        .badge-2    { fill: #422006; }
+        .badge-1t   { fill: #c7d2fe; }
+        .badge-2t   { fill: #fcd34d; }
+
+        .arrow      { stroke: #64748b; }
+        .arrow.h    { stroke: #818cf8; }
+        .head       { fill: #64748b; }
+        .head-h     { fill: #818cf8; }
+      }
+    </style>
+    <marker id="head" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path class="head" d="M 0 1 L 9 5 L 0 9 z"/>
+    </marker>
+    <marker id="head-h" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path class="head-h" d="M 0 1 L 9 5 L 0 9 z"/>
+    </marker>
+  </defs>
+
+  <!-- ==================== k3s: one nesting level ==================== -->
+  <rect class="panel edge" x="16" y="16" width="252" height="400" rx="12"/>
+  <text class="h1" x="34" y="48">k3s</text>
+  <rect class="badge-1" x="200" y="30" width="66" height="22" rx="11"/>
+  <text class="badge-1t" x="233" y="45.5" text-anchor="middle">0 mounts</text>
+  <text class="sub" x="34" y="68">both processes run on the host</text>
+
+  <rect class="level edge" x="32" y="82" width="220" height="322" rx="10"/>
+  <text class="level-l" x="44" y="100">host machine</text>
+
+  <rect class="node edge" x="48" y="130" width="188" height="68" rx="8"/>
+  <text class="name" x="60" y="153">k8s-kms-plugin serve</text>
+  <text class="mono" x="60" y="171">/run/user/1000/</text>
+  <text class="mono" x="60" y="186">k8s-kms-plugin.sock</text>
+
+  <line class="arrow" x1="142" y1="198" x2="142" y2="258" marker-end="url(#head)"/>
+  <text class="strong" x="154" y="224">same filesystem</text>
+  <text class="note" x="154" y="240">no mount needed</text>
+
+  <rect class="kube edge" x="48" y="264" width="188" height="92" rx="8"/>
+  <text class="kube-n" x="60" y="287">kube-apiserver <tspan class="kube-s">host process</tspan></text>
+  <text class="mono" x="60" y="309">unix:///run/user/1000/</text>
+  <text class="mono" x="60" y="325">k8s-kms-plugin.sock</text>
+
+  <text class="note" x="142" y="376" text-anchor="middle">no container boundary</text>
+  <text class="note" x="142" y="391" text-anchor="middle">between the two processes</text>
+
+  <!-- ==================== KinD: two nesting levels ==================== -->
+  <rect class="panel edge" x="284" y="16" width="500" height="400" rx="12"/>
+  <text class="h1" x="302" y="48">KinD</text>
+  <rect class="badge-2" x="700" y="30" width="68" height="22" rx="11"/>
+  <text class="badge-2t" x="734" y="45.5" text-anchor="middle">2 mounts</text>
+  <text class="sub" x="302" y="68">each node is a container, and the apiserver is a container inside it</text>
+
+  <rect class="level edge" x="300" y="82" width="468" height="322" rx="10"/>
+  <text class="level-l" x="312" y="100">host machine</text>
+
+  <rect class="node edge" x="316" y="106" width="300" height="68" rx="8"/>
+  <text class="name" x="328" y="129">k8s-kms-plugin serve</text>
+  <text class="mono" x="328" y="147">/tmp/kms-dev/run/</text>
+  <text class="mono" x="328" y="162">k8s-kms-plugin-dev.sock</text>
+
+  <!-- hop 1: host -> node container -->
+  <line class="arrow h" x1="380" y1="174" x2="380" y2="226" marker-end="url(#head-h)"/>
+  <text class="hop" x="394" y="192">(1) extraMounts <tspan class="mono">/tmp/kms-dev/run → /kms-socket</tspan></text>
+
+  <rect class="level edge" x="316" y="200" width="436" height="198" rx="10"/>
+  <text class="name" x="330" y="220" font-size="11.5">KinD node · container</text>
+
+  <rect class="mount edge" x="356" y="228" width="300" height="42" rx="7"/>
+  <text class="mono" x="370" y="254">/kms-socket/k8s-kms-plugin-dev.sock</text>
+
+  <!-- hop 2: node container -> static pod -->
+  <line class="arrow h" x1="380" y1="270" x2="380" y2="314" marker-end="url(#head-h)"/>
+  <text class="hop" x="394" y="292">(2) apiServer.extraVolumes <tspan class="mono">/kms-socket → /kms-socket</tspan></text>
+
+  <rect class="kube edge" x="356" y="318" width="380" height="68" rx="8"/>
+  <text class="kube-n" x="370" y="341">kube-apiserver <tspan class="kube-s">static pod</tspan></text>
+  <text class="mono" x="370" y="363">endpoint: unix:///kms-socket/</text>
+  <text class="mono" x="370" y="379">k8s-kms-plugin-dev.sock</text>
+</svg>

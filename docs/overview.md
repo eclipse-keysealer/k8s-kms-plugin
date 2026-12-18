@@ -65,6 +65,13 @@ How that wrapping is actually done — JWE for `aes-gcm` / `aes-cbc` / `rsa-oaep
 [Cryptographic Schemes](./cryptographic-schemes.md). The `StatusRequest` heartbeat, the `DecryptRequest`
 path and key rotation are drawn in full in the sequence diagrams of [Deployment Scenarios Examples](#deployment-scenarios-examples).
 
+> [!WARNING]
+> **`rsa-oaep` is deprecated for new keys** — RSA key encapsulation is broken by Shor's algorithm, so
+> it does not survive a cryptographically relevant quantum computer. Use `ml-kem` or `aes-gcm`.
+> Nothing is removed: existing data still decrypts. See
+> [Cryptographic Schemes § `rsa-oaep`](./cryptographic-schemes.md#rsa-oaep).
+
+
 ### Deployment Scenarios Examples
 
 The following sequence diagram illustrates the communication between `kubernetes` ([KMS v2 API](https://pkg.go.dev/k8s.io/kms/apis/v2)), `k8s-kms-plugin`, and a [PKCS #11](https://docs.oasis-open.org/pkcs11/pkcs11-base/v3.0/pkcs11-base-v3.0.html) capable device like a TPM or HSM.

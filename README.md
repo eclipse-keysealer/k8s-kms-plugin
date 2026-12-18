@@ -53,7 +53,8 @@ Supported `--algorithm-family` values (key size / parameter set is derived at ru
 
 - `aes-gcm` — AES-GCM symmetric encryption (128 / 192 / 256-bit)
 - `aes-cbc` — AES-CBC symmetric encryption with HMAC-SHA256 authentication
-- `rsa-oaep` — RSA-OAEP asymmetric encryption
+- `rsa-oaep` — RSA-OAEP asymmetric encryption — **deprecated for new keys**, not post-quantum safe;
+  prefer `ml-kem` or `aes-gcm`. Selecting it logs a warning at startup.
 - `ml-kem` — post-quantum ML-KEM hybrid encryption (CRYSTALS-Kyber / FIPS 203; ML-KEM-512, ML-KEM-768, ML-KEM-1024)
 
 For what each family actually does to the data — keys used, primitives composed, wire format, and which

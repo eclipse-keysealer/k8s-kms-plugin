@@ -17,6 +17,13 @@ encryption key with a key encryption key (KEK) held on a PKCS #11 token.
 This command serves one active KEK. To keep decrypting data written under a previous KEK while
 a rotation is in progress, use "k8s-kms-plugin serve rotation" instead.
 
+WARNING: --algorithm-family=rsa-oaep is deprecated for new keys. RSA-OAEP is not post-quantum
+safe, so every object wrapped under it becomes recoverable once a cryptographically relevant
+quantum computer exists. Prefer --algorithm-family=ml-kem (post-quantum, FIPS 203) or
+--algorithm-family=aes-gcm (symmetric, no RSA involved). Nothing is removed: the family still
+works, still decrypts what it wrote, and warns at startup rather than refusing to serve.
+See https://github.com/eclipse-keysealer/k8s-kms-plugin/blob/master/docs/cryptographic-schemes.md#rsa-oaep
+
 Identify the KEK with exactly one of --p11-key-id (CKA_ID) or --p11-key-label (CKA_LABEL); the
 plugin looks up whichever you leave out. --p11-hmac-id / --p11-hmac-label follow the same rule
 and are only used by --algorithm-family=aes-cbc, which authenticates the ciphertext separately.
@@ -40,6 +47,7 @@ k8s-kms-plugin serve [flags]
 ```
 
   # Everything on the command line, PIN prompted interactively (input hidden).
+  # rsa-oaep is deprecated for new keys: prefer ml-kem or aes-gcm when provisioning rsa0.
   k8s-kms-plugin serve \
     --socket /run/user/1000/k8s-kms-plugin.sock \
     --p11-lib /usr/lib/x86_64-linux-gnu/libtpm2_pkcs11.so.1 \
@@ -71,7 +79,7 @@ k8s-kms-plugin serve [flags]
 ### Options
 
 ```
-      --algorithm-family algorithmFamily   Mechanism the KEK is used with. One of: aes-gcm, aes-cbc, rsa-oaep, ml-kem. Key size and ML-KEM parameter set are read from the key on the token, not configured here. (default aes-gcm)
+      --algorithm-family algorithmFamily   Mechanism the KEK is used with. One of: aes-gcm, aes-cbc, rsa-oaep (deprecated, not post-quantum safe), ml-kem. Key size and ML-KEM parameter set are read from the key on the token, not configured here. (default aes-gcm)
   -h, --help                               help for serve
       --p11-hmac-id string                 CKA_ID of the HMAC key authenticating the ciphertext, hex. aes-cbc only. Mutually exclusive with --p11-hmac-label.
       --p11-hmac-label string              CKA_LABEL of the HMAC key authenticating the ciphertext. aes-cbc only. Mutually exclusive with --p11-hmac-id. The key must also carry a CKA_ID on the token.

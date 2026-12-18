@@ -36,8 +36,8 @@ Environment variables:
                                                    (default: /usr/local/lib/softhsm/libsofthsm3.so)
   P11_LABEL       token label                      (default: k8s-kms-plugin-dev)
   P11_PIN         token user PIN                   (default: 1234)
-  P11_KEY_LABEL   KEK label                        (default: dev-rsa-2048-oaep)
-  ALGORITHM       --algorithm-family value         (default: rsa-oaep)
+  P11_KEY_LABEL   KEK label                        (default: dev-ml-kem-768)
+  ALGORITHM       --algorithm-family value         (default: ml-kem)
 USAGE
 }
 
@@ -58,8 +58,8 @@ ENC_CONF_NAME="encryption-conf-kmsv2-unix-socket.yaml"
 PKCS11_MODULE="${PKCS11_MODULE:-/usr/local/lib/softhsm/libsofthsm3.so}"
 P11_LABEL="${P11_LABEL:-k8s-kms-plugin-dev}"
 P11_PIN="${P11_PIN:-1234}"
-P11_KEY_LABEL="${P11_KEY_LABEL:-dev-rsa-2048-oaep}"
-ALGORITHM="${ALGORITHM:-rsa-oaep}"
+P11_KEY_LABEL="${P11_KEY_LABEL:-dev-ml-kem-768}"
+ALGORITHM="${ALGORITHM:-ml-kem}"
 
 RUN_DIR="$KMS_DEV_ROOT/run"
 CONF_DIR="$KMS_DEV_ROOT/config"

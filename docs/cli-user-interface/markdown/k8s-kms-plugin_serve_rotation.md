@@ -23,6 +23,13 @@ The old KEK is described by a second, complete set of --old-* flags, so it may l
 token or another HSM than the active one. The active KEK keeps the flags of the parent "serve"
 command, including --socket: this command listens on that one socket.
 
+WARNING: --old-algorithm-family=rsa-oaep is deprecated but expected. Keeping the old KEK is the
+only way to read what was written under it, and rotating away from it — rsa-oaep to ml-kem or
+aes-gcm — is the migration the deprecation asks for, so this is announced at startup as a normal
+state rather than as a mistake. What to avoid is rsa-oaep as the active --algorithm-family, which
+is what new objects would be wrapped with. Nothing is removed either way.
+See https://github.com/eclipse-keysealer/k8s-kms-plugin/blob/master/docs/cryptographic-schemes.md#rsa-oaep
+
 Reference:
 
 - Kubernetes KMS rotation notes: https://kubernetes.io/docs/tasks/administer-cluster/kms-provider/#developing-a-kms-plugin-gRPC-server-notes-kms-v2
@@ -40,6 +47,8 @@ k8s-kms-plugin serve rotation [flags]
 
   # Active KEK on the command line, old KEK after the "rotation" subcommand.
   # Both PINs are prompted for, in that order, unless they come from the environment.
+  # Note the direction: aes-cbc out, rsa-oaep in. The discouraged one is rsa-oaep as the
+  # active family — rotate to ml-kem or aes-gcm instead, and use rsa-oaep only as the old KEK.
   k8s-kms-plugin serve \
     --socket /run/user/1000/k8s-kms-plugin.sock \
     --p11-lib /usr/lib/x86_64-linux-gnu/libtpm2_pkcs11.so.1 \
@@ -64,7 +73,7 @@ k8s-kms-plugin serve rotation [flags]
 
 ```
   -h, --help                                   help for rotation
-      --old-algorithm-family algorithmFamily   Mechanism the old KEK was used with. One of: aes-gcm, aes-cbc, rsa-oaep, ml-kem. Required: data written under it cannot be read back with the wrong mechanism. (default aes-gcm)
+      --old-algorithm-family algorithmFamily   Mechanism the old KEK was used with. One of: aes-gcm, aes-cbc, rsa-oaep (deprecated, not post-quantum safe), ml-kem. Required: data written under it cannot be read back with the wrong mechanism. (default aes-gcm)
       --old-p11-hmac-id string                 CKA_ID of the old HMAC key, as a hex string. aes-cbc only. Mutually exclusive with --old-p11-hmac-label.
       --old-p11-hmac-label string              CKA_LABEL of the old HMAC key. aes-cbc only. Mutually exclusive with --old-p11-hmac-id.
       --old-p11-key-id string                  CKA_ID of the old KEK, as a hex string. Mutually exclusive with --old-p11-key-label; exactly one of the two is required.
@@ -79,7 +88,7 @@ k8s-kms-plugin serve rotation [flags]
 ### Options inherited from parent commands
 
 ```
-      --algorithm-family algorithmFamily   Mechanism the KEK is used with. One of: aes-gcm, aes-cbc, rsa-oaep, ml-kem. Key size and ML-KEM parameter set are read from the key on the token, not configured here. (default aes-gcm)
+      --algorithm-family algorithmFamily   Mechanism the KEK is used with. One of: aes-gcm, aes-cbc, rsa-oaep (deprecated, not post-quantum safe), ml-kem. Key size and ML-KEM parameter set are read from the key on the token, not configured here. (default aes-gcm)
       --config string                      Path to a YAML, TOML or JSON configuration file. Without it, k8s-kms-plugin.conf.{yaml,yml,json,toml} is looked up in $HOME and $HOME/.config/k8s-kms-plugin/; /etc is never searched.
       --debug                              Shorthand for --log-level=debug. Mutually exclusive with --log-level.
       --log-format string                  Log output format. One of: text (coloured, for a terminal), json (for a log collector). Logs always go to stderr. (default "text")

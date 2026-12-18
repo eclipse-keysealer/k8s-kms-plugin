@@ -126,7 +126,7 @@ configurations you need — the three below cover the usual cases:
   "configurations": [
     {
       // 1. Build from source and debug in one step — no `make build` needed
-      "name": "serve: SoftHSMv3 RSA-OAEP",
+      "name": "serve: SoftHSMv3 ML-KEM",
       "type": "go",
       "request": "launch",
       "mode": "debug",
@@ -140,8 +140,8 @@ configurations you need — the three below cover the usual cases:
         "--p11-lib", "/usr/local/lib/softhsm/libsofthsm3.so",
         "--p11-label", "k8s-kms-plugin-dev",
         "--p11-pin", "1234",
-        "--p11-key-label", "dev-rsa-2048-oaep",
-        "--algorithm-family", "rsa-oaep"
+        "--p11-key-label", "dev-ml-kem-768",
+        "--algorithm-family", "ml-kem"
       ],
       "env": {
         "SOFTHSM2_CONF": "/tmp/k8s-kms-plugin-devtoken/softhsm2.conf"

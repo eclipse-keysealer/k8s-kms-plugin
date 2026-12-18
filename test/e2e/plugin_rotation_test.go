@@ -122,7 +122,10 @@ func oldTokenArgs() []string {
 //   - newServeArgs: extra args for startPlugin for the new (active) key side.
 //   - oldRotationArgs: args placed after the "rotation" sub-command (old key identity
 //     and algorithm flags consumed by rotationCmd).
-func runRotationTest(t *testing.T, oldServeArgs, newServeArgs, oldRotationArgs []string) {
+//
+// The phase-2 process is returned so the caller can assert on its log; it is stopped by t.Cleanup
+// rather than when this function returns, so the log is still readable in the test body.
+func runRotationTest(t *testing.T, oldServeArgs, newServeArgs, oldRotationArgs []string) *pluginProcess {
 	t.Helper()
 
 	// Phase 1: standalone "serve" with the old key — named sub-test so the step
@@ -133,7 +136,7 @@ func runRotationTest(t *testing.T, oldServeArgs, newServeArgs, oldRotationArgs [
 		oldCiphertext, oldKeyID, oldAnnotations = captureEncryptResponse(t, oldServeArgs...)
 	})
 	if t.Failed() {
-		return
+		return nil
 	}
 
 	// Phase 2: "serve rotation" plugin.
@@ -148,10 +151,11 @@ func runRotationTest(t *testing.T, oldServeArgs, newServeArgs, oldRotationArgs [
 	t.Cleanup(func() { os.Remove(sock) })
 
 	proc := startPlugin(t, sock, rotationExtraArgs...)
-	defer proc.stop()
+	t.Cleanup(proc.stop)
 	waitForSocket(t, sock)
 
 	kmsRotationRoundtrip(t, sock, oldCiphertext, oldKeyID, oldAnnotations)
+	return proc
 }
 
 // ── Per-algorithm key generation and CLI arg helpers ─────────────────────────
@@ -230,6 +234,10 @@ func oldRotationArgsForAlgo(algo jose.Alg, kekLabel, hmacLabel string) []string 
 // Each combination is a sub-test named "From<old>_To<new>".
 // Sub-tests that involve ML-KEM are skipped automatically on tokens that do not
 // support CKM_ML_KEM_KEY_PAIR_GEN (SoftHSMv2 and earlier); requires SoftHSMv3.
+//
+// Migrating off RSA-OAEP is exactly a rotation from it, so each combination also
+// asserts the deprecation notices match the flags it was started with: any RSA-OAEP
+// on the command line must be announced, anything else must stay quiet.
 func TestRotation(t *testing.T) {
 	type algoEntry struct {
 		family jose.Alg
@@ -248,11 +256,29 @@ func TestRotation(t *testing.T) {
 				oldKekLabel, oldHmacLabel := generateKeyForAlgo(t, oldEntry.family)
 				newKekLabel, newHmacLabel := generateKeyForAlgo(t, newEntry.family)
 
-				runRotationTest(t,
+				proc := runRotationTest(t,
 					serveArgsForAlgo(oldEntry.family, oldKekLabel, oldHmacLabel),
 					serveArgsForAlgo(newEntry.family, newKekLabel, newHmacLabel),
 					oldRotationArgsForAlgo(oldEntry.family, oldKekLabel, oldHmacLabel),
 				)
+				if proc == nil {
+					return // the pre-rotation phase already failed
+				}
+
+				switch {
+				case oldEntry.family == providers.AlgRSAOAEP && newEntry.family == providers.AlgRSAOAEP:
+					// Both KEKs are RSA-OAEP: still readable, still announced, twice.
+					requireDeprecationNotice(t, proc, activeDeprecationNotice, oldKEKDeprecationNotice)
+				case oldEntry.family == providers.AlgRSAOAEP:
+					// The migration this deprecation is asking for: RSA-OAEP in, something else out.
+					// The old KEK's notice must say the situation is expected, not that it is wrong.
+					requireDeprecationNotice(t, proc, oldKEKDeprecationNotice, "expected while migrating")
+				case newEntry.family == providers.AlgRSAOAEP:
+					// A rotation *to* the deprecated family. Allowed, but not silent.
+					requireDeprecationNotice(t, proc, activeDeprecationNotice)
+				default:
+					requireNoDeprecationNotice(t, proc)
+				}
 			})
 		}
 	}

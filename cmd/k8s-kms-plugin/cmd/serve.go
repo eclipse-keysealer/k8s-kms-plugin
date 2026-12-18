@@ -143,6 +143,11 @@ func sanitizeServeFlags(f *ServeFlags) error {
 	if err := validateAlgorithmFamily(f.AlgorithmFamily); err != nil {
 		return fmt.Errorf("--algorithm-family: %w", err)
 	}
+	// Validation succeeded, so the family is a supported one; announce it if it is the deprecated
+	// one. This runs before the token is opened, so the notice reaches an operator whose HSM
+	// configuration is also wrong, and it is the one place both `serve` and `serve rotation` pass
+	// through for the active KEK. See deprecation.go.
+	warnDeprecatedActiveAlgorithmFamily(AlgorithmFamily(f.AlgorithmFamily))
 	if len(f.P11Label) > maxCkaLabelBytes {
 		return fmt.Errorf("--p11-label: length %d exceeds maximum of %d bytes", len(f.P11Label), maxCkaLabelBytes)
 	}
@@ -230,6 +235,13 @@ encryption key with a key encryption key (KEK) held on a PKCS #11 token.
 This command serves one active KEK. To keep decrypting data written under a previous KEK while
 a rotation is in progress, use "k8s-kms-plugin serve rotation" instead.
 
+WARNING: --algorithm-family=rsa-oaep is deprecated for new keys. RSA-OAEP is not post-quantum
+safe, so every object wrapped under it becomes recoverable once a cryptographically relevant
+quantum computer exists. Prefer --algorithm-family=ml-kem (post-quantum, FIPS 203) or
+--algorithm-family=aes-gcm (symmetric, no RSA involved). Nothing is removed: the family still
+works, still decrypts what it wrote, and warns at startup rather than refusing to serve.
+See https://github.com/eclipse-keysealer/k8s-kms-plugin/blob/master/docs/cryptographic-schemes.md#rsa-oaep
+
 Identify the KEK with exactly one of --p11-key-id (CKA_ID) or --p11-key-label (CKA_LABEL); the
 plugin looks up whichever you leave out. --p11-hmac-id / --p11-hmac-label follow the same rule
 and are only used by --algorithm-family=aes-cbc, which authenticates the ciphertext separately.
@@ -245,6 +257,7 @@ Reference:
 `,
 	Example: `
   # Everything on the command line, PIN prompted interactively (input hidden).
+  # rsa-oaep is deprecated for new keys: prefer ml-kem or aes-gcm when provisioning rsa0.
   k8s-kms-plugin serve \
     --socket /run/user/1000/k8s-kms-plugin.sock \
     --p11-lib /usr/lib/x86_64-linux-gnu/libtpm2_pkcs11.so.1 \
@@ -348,8 +361,9 @@ func init() {
 	// The KEK, and the HMAC key that aes-cbc needs alongside it
 	algFamilyDefault := AlgorithmFamilyAESGCM
 	serveCmd.PersistentFlags().Var(&algFamilyDefault, "algorithm-family",
-		"Mechanism the KEK is used with. One of: aes-gcm, aes-cbc, rsa-oaep, ml-kem. Key size and "+
-			"ML-KEM parameter set are read from the key on the token, not configured here.")
+		"Mechanism the KEK is used with. One of: aes-gcm, aes-cbc, rsa-oaep (deprecated, not "+
+			"post-quantum safe), ml-kem. Key size and ML-KEM parameter set are read from the key on "+
+			"the token, not configured here.")
 	registerFixedCompletion(serveCmd, "algorithm-family", "aes-gcm", "aes-cbc", "rsa-oaep", "ml-kem")
 
 	serveCmd.PersistentFlags().String("p11-key-id", "",
