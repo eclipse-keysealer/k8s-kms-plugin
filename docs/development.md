@@ -2,6 +2,11 @@
 title: "Development & Debugging"
 weight: 70
 ---
+<!--
+SPDX-FileCopyrightText: 2026 Thales Group and the k8s-kms-plugin Contributors
+SPDX-FileCopyrightText: 2026 Contributors to the Eclipse KeySealer project
+SPDX-License-Identifier: MIT
+-->
 
 ## Development Environment 🔬
 

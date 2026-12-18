@@ -7,7 +7,12 @@ layout: glossary
 <!-- GENERATED FILE — DO NOT EDIT.
      Source: docs/termbase.yaml. Regenerate with `make glossary`.
      The published site renders this page from the same YAML through Hextra's glossary layout;
-     the table below is what GitHub shows. -->
+     the table below is what GitHub shows.
+
+     SPDX-FileCopyrightText: 2026 Thales Group and the k8s-kms-plugin Contributors
+     SPDX-FileCopyrightText: 2026 Contributors to the Eclipse KeySealer project
+     SPDX-License-Identifier: MIT
+-->
 
 Terms used across this documentation. The source is
 [`docs/termbase.yaml`](https://github.com/eclipse-keysealer/k8s-kms-plugin/blob/master/docs/termbase.yaml);
