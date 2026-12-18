@@ -2,6 +2,11 @@
 title: "Helper tools & scripts"
 weight: 65
 ---
+<!--
+SPDX-FileCopyrightText: 2026 Thales Group and the k8s-kms-plugin Contributors
+SPDX-FileCopyrightText: 2026 Contributors to the Eclipse KeySealer project
+SPDX-License-Identifier: MIT
+-->
 
 Development and testing helpers that ship with the repository. None of them is part of the
 deployable: they exist to get a token, a cluster or a gRPC call in front of you quickly.

@@ -2,6 +2,11 @@
 title: "KinD staging script"
 weight: 30
 ---
+<!--
+SPDX-FileCopyrightText: 2026 Thales Group and the k8s-kms-plugin Contributors
+SPDX-FileCopyrightText: 2026 Contributors to the Eclipse KeySealer project
+SPDX-License-Identifier: MIT
+-->
 
 The script in this directory prepares the local environment needed to run
 `k8s-kms-plugin` as a KMS v2 provider for a [`KinD`](https://kind.sigs.k8s.io/)

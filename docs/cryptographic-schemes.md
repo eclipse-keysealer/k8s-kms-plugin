@@ -2,6 +2,11 @@
 title: "Cryptographic Schemes"
 weight: 40
 ---
+<!--
+SPDX-FileCopyrightText: 2026 Thales Group and the k8s-kms-plugin Contributors
+SPDX-FileCopyrightText: 2026 Contributors to the Eclipse KeySealer project
+SPDX-License-Identifier: MIT
+-->
 
 This page documents, for each `--algorithm-family` value, exactly what `k8s-kms-plugin` does to the
 data `kube-apiserver` sends it: which keys it uses, which primitives it composes, what the resulting

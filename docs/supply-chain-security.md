@@ -2,6 +2,11 @@
 title: "Supply Chain Security"
 weight: 80
 ---
+<!--
+SPDX-FileCopyrightText: 2026 Thales Group and the k8s-kms-plugin Contributors
+SPDX-FileCopyrightText: 2026 Contributors to the Eclipse KeySealer project
+SPDX-License-Identifier: MIT
+-->
 
 ## Vulnerability check 💣
 

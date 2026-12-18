@@ -1,9 +1,39 @@
+<!--
+SPDX-FileCopyrightText: 2026 Thales Group and the k8s-kms-plugin Contributors
+SPDX-FileCopyrightText: 2026 Contributors to the Eclipse KeySealer project
+SPDX-License-Identifier: MIT
+-->
+
 # Changelog
 
 All notable changes to k8s-kms-plugin are documented in this file. For the full commit-level
 history see [GitHub Releases](https://github.com/eclipse-keysealer/k8s-kms-plugin/releases).
 
 ## Unreleased
+
+### Added
+
+- **REUSE compliance.** Every file now declares its copyright holder and licence with
+  `SPDX-FileCopyrightText`/`SPDX-License-Identifier` tags: 95 files gained a header, 149 that already
+  named Thales Group gained the Eclipse KeySealer line beside it. The licence text is in
+  `LICENSES/MIT.txt`, and the files that cannot carry a comment — `go.sum`, `.go-version`, the
+  `docs/**` diagram exports, the Hugo site — are declared in `REUSE.toml`. `make reuse` lints it
+  locally and a new REUSE workflow runs it on every push.
+- `scripts/check-notices.sh` and `make check-notices`: `NOTICE.md` can no longer drift from the module
+  graph. `make notices` still regenerates it, but the released `go-licenses` (v1.6.0, what `@latest`
+  installs) fails when the package graph reaches the standard library's `weak` package
+  (google/go-licenses#128), so the check uses only the go command and works on the toolchain this
+  repository pins. It handles the column-aligned rows
+  `scripts/align-md-tables.awk` produces and the two URL shapes go-licenses emits.
+
+### Changed
+
+- `LICENSE` gained a second holder line, `Copyright (c) 2026 Contributors to the Eclipse KeySealer
+  project`. The plugin spans two eras — work Thales Group wrote before the project moved to the
+  Eclipse Foundation, and work since — and both are real holders. `README.md` gained a Licence
+  section stating that, and the two conventions the tags follow (eclipse-keypont/pkcs11-go#80).
+- `NOTICE.md` was regenerated: it still pointed `crypto11` at `v2.0.0-rc10` while `go.mod` resolves
+  `v2.0.0`.
 
 ### Security
 

@@ -2,6 +2,11 @@
 title: "CLI reference"
 weight: 90
 ---
+<!--
+SPDX-FileCopyrightText: 2026 Thales Group and the k8s-kms-plugin Contributors
+SPDX-FileCopyrightText: 2026 Contributors to the Eclipse KeySealer project
+SPDX-License-Identifier: MIT
+-->
 
 How every `k8s-kms-plugin` command, flag, environment variable and config file key is spelled, and
 how the PKCS #11 key selectors are resolved.

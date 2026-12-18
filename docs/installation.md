@@ -2,6 +2,11 @@
 title: "Installation"
 weight: 20
 ---
+<!--
+SPDX-FileCopyrightText: 2026 Thales Group and the k8s-kms-plugin Contributors
+SPDX-FileCopyrightText: 2026 Contributors to the Eclipse KeySealer project
+SPDX-License-Identifier: MIT
+-->
 
 This page covers getting the `k8s-kms-plugin` binary onto a machine and checking that what you got
 is what the project published. Running it, and wiring a cluster to it, are covered elsewhere:

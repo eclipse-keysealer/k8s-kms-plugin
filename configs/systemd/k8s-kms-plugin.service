@@ -1,3 +1,7 @@
+# SPDX-FileCopyrightText: 2026 Thales Group and the k8s-kms-plugin Contributors
+# SPDX-FileCopyrightText: 2026 Contributors to the Eclipse KeySealer project
+# SPDX-License-Identifier: MIT
+
 # k8s-kms-plugin — Kubernetes KMS v2 provider backed by a PKCS #11 TPM or HSM.
 #
 # The Linux packages install this at /lib/systemd/system/k8s-kms-plugin.service. It will
