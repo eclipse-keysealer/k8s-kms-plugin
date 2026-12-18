@@ -12,10 +12,10 @@ This project uses the following third-party Go modules.
 | ------------------------------------------------------ | ------------ | ---------------------------------------------------------------------------------------------- |
 | `github.com/clipperhouse/uax29/v2/graphemes`           | MIT          | [Link](https://github.com/clipperhouse/uax29/blob/v2.7.0/LICENSE)                              |
 | `github.com/cpuguy83/go-md2man/v2/md2man`              | MIT          | [Link](https://github.com/cpuguy83/go-md2man/blob/v2.0.7/LICENSE.md)                           |
-| `github.com/eclipse-keypont/crypto11/v2`               | MIT          | [Link](https://github.com/eclipse-keypont/crypto11/blob/v2.0.3/LICENSE)                        |
-| `github.com/eclipse-keypont/crypto11/v2/internal/pool` | Apache-2.0   | [Link](https://github.com/eclipse-keypont/crypto11/blob/v2.0.3/internal/pool/LICENSE)          |
-| `github.com/eclipse-keypont/gose`                      | MIT          | [Link](https://github.com/eclipse-keypont/gose/blob/v1.0.0-rc.12/LICENSE)                      |
-| `github.com/eclipse-keypont/pkcs11-go`                 | MIT          | [Link](https://github.com/eclipse-keypont/pkcs11-go/blob/v1.6.2/LICENSE)                       |
+| `github.com/eclipse-keypont/crypto11/v2`               | MIT          | [Link](https://github.com/eclipse-keypont/crypto11/blob/v2.0.4/LICENSE)                        |
+| `github.com/eclipse-keypont/crypto11/v2/internal/pool` | Apache-2.0   | [Link](https://github.com/eclipse-keypont/crypto11/blob/v2.0.4/internal/pool/LICENSE)          |
+| `github.com/eclipse-keypont/gose`                      | MIT          | [Link](https://github.com/eclipse-keypont/gose/blob/v1.0.0/LICENSE)                            |
+| `github.com/eclipse-keypont/pkcs11-go`                 | MIT          | [Link](https://github.com/eclipse-keypont/pkcs11-go/blob/v1.6.3/LICENSE)                       |
 | `github.com/go-viper/mapstructure/v2`                  | MIT          | [Link](https://github.com/go-viper/mapstructure/blob/v2.5.0/LICENSE)                           |
 | `github.com/google/uuid`                               | BSD-3-Clause | [Link](https://github.com/google/uuid/blob/v1.6.0/LICENSE)                                     |
 | `github.com/hashicorp/go-version`                      | MPL-2.0      | [Link](https://github.com/hashicorp/go-version/blob/v1.9.0/LICENSE)                            |
