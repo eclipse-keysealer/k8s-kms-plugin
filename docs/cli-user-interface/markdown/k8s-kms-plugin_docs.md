@@ -40,19 +40,19 @@ k8s-kms-plugin docs [flags]
 ### Options
 
 ```
-  -f, --format string       Output format. One of: markdown (what the documentation site publishes), man, rst, yaml, cli-table-csv, cli-table-pretty, cli-table-html, all. (default "markdown")
-  -h, --help                help for docs
-  -o, --output-dir string   Directory the generated files are written to. Defaults to a fresh timestamped directory under $TMPDIR, so two ad hoc runs never overwrite each other. (default "$TMPDIR/k8s-kms-plugin-docs-<timestamp>")
-      --provenance          Stamp the build and CI run that produced the pages into the front matter of the generated markdown. Defaults to true when GITHUB_ACTIONS=true, so the published site records its build while the committed tree stays free of volatile data. (default auto)
+  -f, --format string             Output format. One of: markdown (what the documentation site publishes), man, rst, yaml, cli-table-csv, cli-table-pretty, cli-table-html, all. (default "markdown")
+  -h, --help[=true|false]         help for docs
+  -o, --output-dir string         Directory the generated files are written to. Defaults to a fresh timestamped directory under $TMPDIR, so two ad hoc runs never overwrite each other. (default "$TMPDIR/k8s-kms-plugin-docs-<timestamp>")
+      --provenance[=true|false]   Stamp the build and CI run that produced the pages into the front matter of the generated markdown. Defaults to true when GITHUB_ACTIONS=true, so the published site records its build while the committed tree stays free of volatile data. (default auto)
 ```
 
 ### Options inherited from parent commands
 
 ```
-      --config string       Path to a YAML, TOML or JSON configuration file. Without it, k8s-kms-plugin.conf.{yaml,yml,json,toml} is looked up in $HOME and $HOME/.config/k8s-kms-plugin/; /etc is never searched.
-      --debug               Shorthand for --log-level=debug. Mutually exclusive with --log-level.
-      --log-format string   Log output format. One of: text (coloured, for a terminal), json (for a log collector). Logs always go to stderr. (default "text")
-      --log-level string    Verbosity. One of: trace, debug, info, warn, error, quiet. "quiet" silences logging entirely. Mutually exclusive with --debug. (default "info")
+      --config string        Path to a YAML, TOML or JSON configuration file. Without it, k8s-kms-plugin.conf.{yaml,yml,json,toml} is looked up in $HOME and $HOME/.config/k8s-kms-plugin/; /etc is never searched.
+      --debug[=true|false]   Shorthand for --log-level=debug. Mutually exclusive with --log-level.
+      --log-format string    Log output format. One of: text (coloured, for a terminal), json (for a log collector). Logs always go to stderr. (default "text")
+      --log-level string     Verbosity. One of: trace, debug, info, warn, error, quiet. "quiet" silences logging entirely. Mutually exclusive with --debug. (default "info")
 ```
 
 ### SEE ALSO
